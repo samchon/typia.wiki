@@ -1,3 +1,5 @@
+https://dev.to/samchon/typescript-json-is-10-1000x-times-faster-than-zod-and-io-ts-8n6
+
 Hello, I'm developer of [typescript-json](https://github.com/samchon/typescript-json) and have measure a benchmark comparing performance with other competitive libraries. By the benchmark, my library [typescript-json](https://github.com/samchon/typescript-json) has been turned out that maximum 1,000x times faster than [zod](https://github.com/colinhacks/zod).
 
 Being proud of such performance enhancement, I hope many TypeScript developers to adapt my library. Advantage of [typescript-json](https://github.com/samchon/typescript-json) is not only better performance, but also easy usage exists. [typescript-json](https://github.com/samchon/typescript-json) does not require any extra schema definition and just requires only one line with pure TypeScript Type. Thus, what about using my library [typescript-json](https://github.com/samchon/typescript-json) instead of [io-ts](https://github.com/gcanti/io-ts) or [zod](https://github.com/colinhacks/zod)?
