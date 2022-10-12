@@ -1,4 +1,4 @@
-https://dev.to/samchon/typescript-json-is-10-1000x-times-faster-than-zod-and-io-ts-8n6
+> https://dev.to/samchon/typescript-json-is-10-1000x-times-faster-than-zod-and-io-ts-8n6
 
 Hello, I'm developer of [typescript-json](https://github.com/samchon/typescript-json) and have measure a benchmark comparing performance with other competitive libraries. By the benchmark, my library [typescript-json](https://github.com/samchon/typescript-json) has been turned out that maximum 1,000x times faster than [zod](https://github.com/colinhacks/zod).
 
