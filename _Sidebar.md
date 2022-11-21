@@ -37,8 +37,8 @@
     - [`swagger` mode](JSON-schema-generator#swagger-mode)
     - [comment tags](JSON-schema-generator#comment-tags)
   - **Appendix functions**
-    - [`clone()` functions](Appendix-functions#clone-functions)
-    - [`createObject()` function](Appendix-functions#createobject-function)
+    - [`clone()` functions](Miscellaneous-functions#clone-functions)
+    - [`createObject()` function](Miscellaneous-functions#createobject-function)
 
 ## Appendix
   - **Add-on Projects**

@@ -187,8 +187,8 @@ For more details, please refer to the [Guide Documents (wiki)](https://github.co
 >   - [`swagger` mode](https://github.com/samchon/typescript-json/wiki/JSON-schema-generator#swagger-mode)
 >   - [comment tags](https://github.com/samchon/typescript-json/wiki/JSON-schema-generator#comment-tags)
 > - **Miscellaneous functions**
->   - [`clone()` functions](https://github.com/samchon/typescript-json/wiki/JSON-schema-generator#clone-functions)
->   - [`createObject()` function](https://github.com/samchon/typescript-json/wiki/JSON-schema-generator#createobject-function)
+>   - [`clone()` functions](https://github.com/samchon/typescript-json/wiki/Miscellaneous-functions#clone-functions)
+>   - [`createObject()` function](https://github.com/samchon/typescript-json/wiki/Miscellaneous-functions#createobject-function)
 
 ### Runtime Validators
 ```typescript
