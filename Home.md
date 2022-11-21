@@ -56,7 +56,7 @@ Also, as `typescript-json` performs AOT (Ahead of Time) compilation skill throug
 
 
 ## Setup
-### NPM Package
+### NPM Packages
 At first, install this `typescript-json` by the `npm install` command. 
 
 Also, you need additional `devDependencies` to compile the TypeScript code with transformation. Therefore, install those all libraries `typescript`, `ttypescript` and `ts-node`. Inform that, `ttypescript` is not mis-writing. Do not forget to install the `ttypescript`.

@@ -1,28 +1,28 @@
 ## Home
-  - [**Introduction**](#introduction)
+  - [**Introduction**](Home#introduction)
   - **Setup**
-    - [NPM Packages](#npm-packages)
-    - [tsconfig.json](#tsconfig.json)
-    - [vite](#vite)
-    - [webpack](#webpack)
+    - [NPM Packages](Home#npm-packages)
+    - [tsconfig.json](Home#tsconfigjson)
+    - [vite](Home#vite)
+    - [webpack](Home#webpack)
   - **Features**
-    - [Runtime Validators](#runtime-validators)
-    - [Protocol Buffer](#protocol-buffer)
-    - [JSON stringify functions](#json-stringify-functions)
-    - [JSON schema generator](#json-schema-generator)
+    - [Runtime Validators](Home#runtime-validators)
+    - [Protocol Buffer](Home#protocol-buffer)
+    - [JSON stringify functions](Home#json-stringify-functions)
+    - [JSON schema generator](Home#json-schema-generator)
   - **Appendix**
-    - [Nestia](#nestia)
-    - [Reactia](#reactia)
+    - [Nestia](Home#nestia)
+    - [Reactia](Home#reactia)
 
 ## Features
   - **Runtime Validators**
-    - [powerful validator](Runtime-Validator#powerful-validator)
+    - [powerful validator](Runtime-Validators#powerful-validator)
     - [`is()` function](Runtime-validators#is-function)
     - [`assert()` function](Runtime-Validators#assert-function)
     - [`validate()` function](Runtime-Validators#validate-function)
-    - [strict validtors](Runtime-Validator#strict-validators)
-    - [factory functions](Runtime-Validator#factory-functions)
-    - [comment tags](Runtime-Validator#comment-tags)
+    - [strict validtors](Runtime-Validators#strict-validators)
+    - [factory functions](Runtime-Validators#factory-functions)
+    - [comment tags](Runtime-Validators#comment-tags)
   - **Protocol Buffer**
     - [`message()` function](Protocol-Buffer#message-function)
     - [`decode()` function](Protocol-Buffer#decode)
