@@ -6,31 +6,47 @@
 [![Guide Documents](https://img.shields.io/badge/wiki-documentation-forestgreen)](https://github.com/samchon/typescript-json/wiki)
 
 ```typescript
+//----
 // RUNTIME VALIDATORS
+//----
+// ALLOW SUPERFLUOUS PROPERTIES
 export function is<T>(input: unknown | T): input is T; // returns boolean
 export function assert<T>(input: unknown | T): T; // throws TypeGuardError
 export function validate<T>(input: unknown | T): IValidation<T>; // detailed
 
-// SCHEMA GENERATOR
-export function message<[T, U, V]>(): string; // Protocol Buffer message
-export function application<[T, U, V]>(): IJsonApplication; // JSON schema
+// DO NOT ALLOW SUPERFLUOUS PROPERTIES
+export function equals<T>(input: unknown: T): input is T;
+export function assertEquals<T>(input: unknown | T): T;
+export function validateEquals<T>(input: unknown | T): IValidation<T>;
 
-// ENCODER & DECODER
+//----
+// SERIALIZERS
+//----
+// JSON SCHEMA & STRINGIFY
+export function application<[T, U, V]>(): IJsonApplication; // JSON schema
 export function stringify<T>(input: T): string; // faster JSON.stringify()
-export function encode<T>(input: T): Buffer; // encode object to protobuf
+export function isStringify<T>(input: T): string | null; // safe stringify
+export function assertStringify<T>(input: T): string;
+
+// PROTOCOL BUFFER
+export function message<[T, U, V]>(): string; // Protocol Buffer message
 export function decode<T>(buffer: Buffer): T; // decode protobuf to object
+export function encode<T>(input: T): Buffer; // encode object to protobuf
+export function isEncode<T>(input: T): Buffer | null; // safe encoder
+export function assertEncode<T>(input: T): Buffer;
+
 ```
 
-`ttype` is a transformer library of TypeScript Type, supporting below features:
+`typescript-json` is a transformer library of TypeScript Type, supporting below features:
 
   - Super-fast Runtime Validators
   - Protocol Buffer encoder and decoder
   - Safer and faster JSON stringify functions
   - JSON schema generator
 
-All the functions in `ttype` require **only one line**. You don't need any extra dedication like JSON schema definition or decorator function call. Just call `ttype` function with only one line like `TSON.assert<T>(input)`.
+All the functions in `typescript-json` require **only one line**. You don't need any extra dedication like JSON schema definition or decorator function call. Just call `typescript-json` function with only one line like `TSON.assert<T>(input)`.
 
-Also, as `ttype` performs AOT (Ahead of Time) compilation skill through transformation, its performance is much powerful than other competitive libaries. For example, when comparing validation function `is()` with other libraries, `ttype` is maximum **15,000x times faster** than `class-validator`.
+Also, as `typescript-json` performs AOT (Ahead of Time) compilation skill through transformation, its performance is much powerful than other competitive libaries. For example, when comparing validation function `is()` with other libraries, `typescript-json` is maximum **15,000x times faster** than `class-validator`.
 
 ![Is Function Benchmark](https://github.com/samchon/typescript-json/raw/master/benchmark/results/11th%20Gen%20Intel(R)%20Core(TM)%20i5-1135G7%20%40%202.40GHz/images/is.svg)
 
@@ -41,12 +57,12 @@ Also, as `ttype` performs AOT (Ahead of Time) compilation skill through transfor
 
 ## Setup
 ### NPM Package
-At first, install this `ttype` by the `npm install` command. 
+At first, install this `typescript-json` by the `npm install` command. 
 
 Also, you need additional `devDependencies` to compile the TypeScript code with transformation. Therefore, install those all libraries `typescript`, `ttypescript` and `ts-node`. Inform that, `ttypescript` is not mis-writing. Do not forget to install the `ttypescript`.
 
 ```bash
-npm install --save ttype
+npm install --save typescript-json
 
 # ENSURE THOSE PACKAGES ARE INSTALLED
 npm install --save-dev typescript
@@ -57,7 +73,7 @@ npm install --save-dev ts-node
 ### tsconfig.json
 After the installation, you've to configure `tsconfig.json` file like below. 
 
-Add a property `transform` and its value as `ttype/lib/transform` into `compilerOptions.plugins` array. When configuring, I recommend you to use the `strict` option, to enforce developers to distinguish whether each property is nullable or undefindable.
+Add a property `transform` and its value as `typescript-json/lib/transform` into `compilerOptions.plugins` array. When configuring, I recommend you to use the `strict` option, to enforce developers to distinguish whether each property is nullable or undefindable.
 
 Also, you can configure additional properties like `numeric` and `functional`. The first, `numeric` is an option whether to test `Number.isNaN()` and `Number.isFinite()` to numeric value or not. The second, `functional` is an option whether to test function type or not. Default values of those options are all `true`.
 
@@ -67,7 +83,7 @@ Also, you can configure additional properties like `numeric` and `functional`. T
     "strict": true,
     "plugins": [
       {
-        "transform": "ttype/lib/transform",
+        "transform": "typescript-json/lib/transform",
         // "functional": true, // test function type
         // "numeric": true, // test `isNaN()` and `isFinite()`
       }
@@ -76,7 +92,7 @@ Also, you can configure additional properties like `numeric` and `functional`. T
 }
 ```
 
-After the `tsconfig.json` definition, you can compile `ttype` utilized code by using `ttypescript`. If you want to run your TypeScript file through `ts-node`, use `-C ttypescript` argument like below:
+After the `tsconfig.json` definition, you can compile `typescript-json` utilized code by using `ttypescript`. If you want to run your TypeScript file through `ts-node`, use `-C ttypescript` argument like below:
 
 ```bash
 # COMPILE
@@ -112,7 +128,7 @@ export default defineConfig({
 If you're using `webpack` with `ts-loader`, configure the `webpack.config.js` file like below.
 
 ```javascript
-const transform = require("ttype/lib/transform").default;
+const transform = require("typescript-json/lib/transform").default;
 
 module.exports = {
     // I am hiding the rest of the webpack config
@@ -147,7 +163,7 @@ module.exports = {
 
 In here README documents, only summarized informations are provided. 
 
-For more details, please refer to the [Guide Documents (wiki)](https://github.com/samchon/ttype/wiki).
+For more details, please refer to the [Guide Documents (wiki)](https://github.com/samchon/typescript-json/wiki).
 
 > - **Runtime Validators**
 >   - powerful validators
@@ -159,8 +175,8 @@ For more details, please refer to the [Guide Documents (wiki)](https://github.co
 >   - comment tags
 > - **Protocol Buffer**
 >   - `message()` function
->   - `encode()` function
->   - `decode()` functions
+>   - `decode()` function
+>   - `encode()` functions
 >   - comment tags
 > - **JSON stringify functions**
 >   - 10x faster function
@@ -196,23 +212,23 @@ export function createAssertEquals<T>(): (input: unknown) => T;
 export function createValidateEquals<T>(): (input: unknown) => IValidation;
 ```
 
-Type                     | Less Strict  | More Strict
+Kind of action           | Less Strict  | More Strict
 -------------------------|--------------|--------------------
 Returns boolean          | `is()`       | `equals()`
 Throws `TypeGuardError`  | `assert()`   | `assertEquals()`
 Detailed type error info | `validate()` | `validateEquals()`
 
-`ttype` supports three type of validator functions: `is()`, `assert()` and `validate()`.
+`typescript-json` supports three type of validator functions: `is()`, `assert()` and `validate()`.
 
 The 1st `is()` is a function returning boolean value whether parametric input is following the type `T` or not. The 2nd `assert()` function throws `TypeGuardError` when parameter input is not following the type `T` storing first type error had met. The 3rd `validate()` function archives all type errors into an `IValidation.errors` array.
 
 If you want much strict validator functions that even do not allowing superfluous properties not written in the type `T`, you can use those functions intead; `equals()`, `assertEquals()` and `validateEquals()`. Otherwise you want to create reusable functions, you can utilize factory functions instead.
 
-Furthermore, you can add special validation logics, like limiting range of numeric values, through **comment tags**. If you want to know more about this comment tags, please visit the Guide Documents ([Features > Runtime Validators > Comment Tags](Runtime-Validator#comment-tags)).
+When you can add special validation logics, like limiting range of numeric values, through **comment tags**. If you want to know more about this comment tags, please visit the Guide Documents ([Features > Runtime Validators > Comment Tags](Runtime-Validator#comment-tags)).
 
-Anyway, comparing those validator functions with other competitive libaries, you can find that only `ttype` is able to validate complicate union type. It is because `ttype` is supporting entire TypeScript type specs. Therefore, adapt `ttype` with confidence. It can validate everything.
+Also, comparing those validator functions with other competitive libaries, you can find that only `typescript-json` is able to validate complicate union type. It is because `typescript-json` is supporting entire TypeScript type specs. Therefore, adapt `typescript-json` with confidence. It can validate everything.
 
-Moreover, validation speed of `ttype` is extremely faster than any other validation libraries. For an example, `ttype` is maximum 15,000x times faster than `class-validator`. Visit [benchmarks](Benchmarks#validate-functions) section of Guide Documents and feel how fast `ttype` is.
+Moreover, validation speed of `typescript-json` is extremely faster than any other validation libraries. For an example, `typescript-json` is maximum 15,000x times faster than `class-validator`. Visit [benchmarks](Benchmarks#validate-functions) section of Guide Documents and feel how fast `typescript-json` is.
 
 Components               | `TSON` | `TypeBox` | `ajv` | `io-ts` | `zod` | `C.V.`
 -------------------------|--------|-----------|-------|---------|-------|------------------
@@ -236,17 +252,23 @@ Components               | `TSON` | `TypeBox` | `ajv` | `io-ts` | `zod` | `C.V.`
 
 ### Protocol Buffer
 ```typescript
-// PROTO MESSAGE & DECODE FUNCTION
+// PROTOCOL BUFFER MESSAGE
 export function message<T>(): string;
+
+// ENCODING & DECODING
+export function encode<T>(input: T): Buffer;
 export function decode<T>(buffer: Buffer): T;
 
-// ENCODE FUNCTIONS
-export function encode<T>(input: T): Buffer;
+// SAFE ENCODERS WITH TYPE VALIDATION
 export function isEncode<T>(input: T): Buffer | null;
 export function assertEncode<T>(input: T): Buffer;
 ```
 
-With `ttype`, you can use Protocol Buffer very easily.
+With `typescript-json`, you can use Protocol Buffer very easily.
+
+When you want to decode protocol buffer to JavaScript object of specific type `T`, just call `decode()` function. Otherwise you want to encode JavaScript object to protocol buffer, call `encode()` function with its type `T`. If you want to validate input type before encoding, you can utilize `isEncode()` or `assertEncode()` function intead.
+
+Also, you can easily generate protocol buffer message definition with `message()` function. It would be useful when you want to generate protocol buffer message definition for other language users. Of course, it also can be utilized for message debugging before `encode()` or `decode()`.
 
 ### JSON stringify functions
 ```typescript
@@ -261,7 +283,9 @@ export function createAssertStringify<T>(): (input: T) => string;
 export function createIsStringify<T>(): (input: T) => string | null;
 ```
 
-`ttype` supports (type safe) JSON stringify function and even faster than native.
+`typescript-json` supports (type safe) JSON stringify function and even faster than native.
+
+When you call `TSON.stringify()` function instead of the native `JSON.stringify()`, its conversion speed would be maximum 10x times faster. Also, you can convert to JSON more safely through `TSON.isStringify()` or `TSON.assertStringify()` function with type validation.
 
 ![JSON string conversion speed](https://github.com/samchon/typescript-json/raw/master/benchmark/results/AMD%20Ryzen%207%205800H%20with%20Radeon%20Graphics/images/stringify.svg)
 
@@ -277,6 +301,12 @@ export function application<
         : "components#/schemas",
 >(): IJsonApplication;
 ```
+
+`typescript-json` even supports JSON schema application generator.
+
+When you need to share your TypeScript type schema to other languages, this `TSON.application()` fnction would be useful like [TSON.message()](#protocol-buffer) function was. It generates JSON schema definition by analyzing your `Types`. Therefore, with `TSON.application()` function, you don't need to write JSON schema definition manually.
+
+By the way, the reason why you're using this `application()` is for generating a swagger documents, I recommend you to use my another library [nestia](#nestia) instead. It will automate the swagger documents generation, by analyzing your entire backend server code.
 
 
 
@@ -311,9 +341,11 @@ export class BbsArticleCommentsController {
 ```
 
 ### Reactia
+> Would be published at 2023-01
+
 https://github.com/samchon/reactia
 
-Automatic frontend application or component generator by using `ttype` and `nestia`.
+Automatic frontend application or component generator by using `typescript-json` and `nestia`.
 
 Only you need to do is using suitable theme for the automatic React component generation.
 

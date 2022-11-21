@@ -5,10 +5,10 @@
 export function message<T>(): string;
 ```
 
-`ttype` supports a `message()` function returning `string` value which represents protocol buffer message structure like below. With this `message()` function, you can generate `*.proto` files for other languages. Of course, debugging for [encode()](#encode-function) and [decode()](#decode-function) functions is also possible.
+`typescript-json` supports a `message()` function returning `string` value which represents protocol buffer message structure like below. With this `message()` function, you can generate `*.proto` files for other languages. Of course, debugging for [encode()](#encode-function) and [decode()](#decode-function) functions is also possible.
 
 ```typescript
-import tt from "ttype";
+import TSON from "typescript-json";
 
 interface Member {
     /**
@@ -18,7 +18,7 @@ interface Member {
     name: string;
     email: string;
 }
-const message: string = tt.message<Member>();
+const message: string = TSON.message<Member>();
 ```
 
 > ```bash
@@ -28,6 +28,14 @@ const message: string = tt.message<Member>();
 >   string email = 3;
 > }
 > ```
+
+
+
+## `decode()` function
+```typescript
+export function decode<T>(buffer: Buffer): T;
+export function createDecode<T>(): (buffer: Buffer) => T;
+```
 
 
 
@@ -44,18 +52,10 @@ export function createIsEncode<T>(): (input: T) => Buffer | null;
 export function createAssertEncode<T>(): (input: T) => Buffer;
 ```
 
-When you call `encode()` function of `ttype`, you can convert an JavaScript instance to binary data of protocol buffer spec following type `T`. 
+When you call `encode()` function of `typescript-json`, you can convert an JavaScript instance to binary data of protocol buffer spec following type `T`. 
 
 Also, if you want to validate instance type before the binary data conversion, you can use `isEncode()` or `assertEncode()` function instead. The `isEncode()` function would return `null` value when parameter `input` is not following the type `T`. The `assertEncode()` function would throw `TypeGuardError` exception when parameter `input` is not following the type `T`.
 
-
-
-
-## `decode()` function
-```typescript
-export function decode<T>(buffer: Buffer): T;
-export function createDecode<T>(): (buffer: Buffer) => T;
-```
 
 
 

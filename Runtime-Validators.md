@@ -5,11 +5,11 @@ export function assert<T>(input: unknown | T): T; // throws `TypeGuardError`
 export function validate<T>(input: unknown | T): IValidation<T>;
 ```
 
-With `ttype`, you can validate instance type very easily, with only one line. Unlike other validation libraries requiring extra dedications like JSON schema definition or surplus decorator function call, `ttype` needs only pure TypeScript type.
+With `typescript-json`, you can validate instance type very easily, with only one line. Unlike other validation libraries requiring extra dedications like JSON schema definition or surplus decorator function call, `typescript-json` needs only pure TypeScript type.
 
-Also, such only one line validation is extremely faster than other validator libraries. Comparing with `class-validator` who is the most famous in TypeScript backend delopers with `NestJS`, `ttype` is maximum 15,000x times faster than `class-validator`.
+Also, such only one line validation is extremely faster than other validator libraries. Comparing with `class-validator` who is the most famous in TypeScript backend delopers with `NestJS`, `typescript-json` is maximum 15,000x times faster than `class-validator`.
 
-Furthermore, advantages of `ttype` do not stop at ease of use and superfast validation speed, but also extend to stability. As `ttype` supports every TypeScript type spec, it can validate complicate union type that other validator libraries never can handle like below.
+Furthermore, advantages of `typescript-json` do not stop at ease of use and superfast validation speed, but also extend to stability. As `typescript-json` supports every TypeScript type spec, it can validate complicate union type that other validator libraries never can handle like below.
 
 ![Is Function Benchmark](https://github.com/samchon/typescript-json/raw/master/benchmark/results/11th%20Gen%20Intel(R)%20Core(TM)%20i5-1135G7%20%40%202.40GHz/images/is.svg)
 
@@ -41,12 +41,12 @@ export function is<T>(input: unknown): input is T;
 export function is<T>(input: T): boolean;
 ```
 
-`ttype` supports a simple `is()` function returning `boolean` value whether parameter `input` is following the type `T` or not. When the `input` value is matched with the type `T`, it would be automatically casted to the type `T`, too. 
+`typescript-json` supports a simple `is()` function returning `boolean` value whether parameter `input` is following the type `T` or not. When the `input` value is matched with the type `T`, it would be automatically casted to the type `T`, too. 
 
 You can utilize this `is()` function wth only one line, just like below:
 
 ```typescript
-import tt from "ttype";
+import TSON from "typescript-json";
 
 interface IMember {
     id: number;
@@ -54,7 +54,7 @@ interface IMember {
     email: string;
 }
 
-const exact: boolean = tt.is<IMember>({
+const exact: boolean = TSON.is<IMember>({
     id: "samchon", // wrong
     name: null, // wrong
     email: "samchon.github@gmail.com" // wrong
@@ -89,7 +89,7 @@ export class TypeGuardError extends Error {
 `assert()` function throws `TypeGuardError` exception when parameter `input` instance is not following the type `T`. The `TypeGuardError` exception would store the first type error information had met in the validation.
 
 ```typescript
-import tt from "ttype";
+import TSON from "typescript-json";
 
 interface IMember {
     id: number;
@@ -98,13 +98,13 @@ interface IMember {
 }
 
 try {
-    tt.assert<IMember>({
+    TSON.assert<IMember>({
         id: "samchon", // wrong
         name: null, // wrong
         email: "samchon.github@gmail.com"
     });
 } catch (exp) {
-    if (exp instanceof tt.TypeGuardError)
+    if (exp instanceof TSON.TypeGuardError)
         console.log(exp.path, exp.expected, exp.value);
 }
 ```
@@ -115,7 +115,7 @@ try {
 
 However, as this `assert()` function detects only the first type error of the `input` parameter, you can't know all the reasons why the `input` parameter is not following the type `T`. To know all the reasons, you can use [validate()](#validate-function) function instead.
 
-By the way, you can find that some other validator libraries (`typebox` and `ajv`) are following speed of `ttype` in the [`is()` function](#is-function) benchmark. However, from this `assert()` function, any validator library can't follow this `ttype`'s speed.
+By the way, you can find that some other validator libraries (`typebox` and `ajv`) are following speed of `typescript-json` in the [`is()` function](#is-function) benchmark. However, from this `assert()` function, any validator library can't follow this `typescript-json`'s speed.
 
 ![Super-fast runtime validator](https://github.com/samchon/typescript-json/raw/master/benchmark/results/AMD%20Ryzen%207%205800H%20with%20Radeon%20Graphics/images/assert_po_iterate_pc.svg)
 
@@ -146,7 +146,7 @@ export namespace IValidate {
 ```
 
 ```typescript
-import tt from "ttype";
+import TSON from "typescript-json";
 
 interface IMember {
     id: number;
@@ -154,7 +154,7 @@ interface IMember {
     email: string;
 }
 
-const result: tt.IValidation<IMember> = tt.validate<IMember>({
+const result: TSON.IValidation<IMember> = TSON.validate<IMember>({
     id: "samchon", // wrong
     name: null, // wrong
     email: "samchon.github@gmail.com"
@@ -220,7 +220,7 @@ You can enhance your type for validation by writing comment tags.
 
 Below table shows list of supported comment tags. You can utilize those tags by writing in comments like below example structure `TagExample`. Look at them and utilize those comment tags to make your TypeScript program to be safer and more convenient.
 
-Also, don't worry about taking a mistake on using those comment tags. In that case, compile error would be occurred. By the compile level error detection, `ttype` is much stronger than any other runtime validator libraries using decorator functions, which can't catch any mistake on the compilation level.
+Also, don't worry about taking a mistake on using those comment tags. In that case, compile error would be occurred. By the compile level error detection, `typescript-json` is much stronger than any other runtime validator libraries using decorator functions, which can't catch any mistake on the compilation level.
 
 Tag Kind | Target Type
 ------------|-----------------
