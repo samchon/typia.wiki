@@ -177,7 +177,7 @@ For more details, please refer to the [Guide Documents (wiki)](https://github.co
 >   - [`message()` function](https://github.com/samchon/typescript-json/wiki/Protocol-Buffer#message-function)
 >   - [`decode()` function](https://github.com/samchon/typescript-json/wiki/Protocol-Buffer#decode-function)
 >   - [`encode()` functions](https://github.com/samchon/typescript-json/wiki/Protocol-Buffer#encode-functions)
->   - [comment tags](https://github.com/samchon/typescript-json/wiki/Protocol-Buffer#message-function#comment-tags)
+>   - [comment tags](https://github.com/samchon/typescript-json/wiki/Protocol-Buffer#comment-tags)
 > - **JSON stringify functions**
 >   - [10x faster function](https://github.com/samchon/typescript-json/wiki/JSON-stringify-functions#10x-faster-function)
 >   - [safe stringify functions](https://github.com/samchon/typescript-json/wiki/JSON-stringify-functions#safe-stringify-functions)
