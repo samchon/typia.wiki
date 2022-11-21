@@ -166,29 +166,29 @@ In here README documents, only summarized informations are provided.
 For more details, please refer to the [Guide Documents (wiki)](https://github.com/samchon/typescript-json/wiki).
 
 > - **Runtime Validators**
->   - powerful validators
->   - `is()` function
->   - `assert()` function
->   - `validate()` function
->   - strict validators
->   - factory functions
->   - comment tags
+>   - [powerful validator](https://github.com/samchon/typescript-json/wiki/Runtime-Validators#powerful-validator)
+>   - [`is()` function](https://github.com/samchon/typescript-json/wiki/Runtime-Validators#is-function)
+>   - [`assert()` function](https://github.com/samchon/typescript-json/wiki/Runtime-Validators#assert-function)
+>   - [`validate()` function](https://github.com/samchon/typescript-json/wiki/Runtime-Validators#validate-function)
+>   - [strict validators](https://github.com/samchon/typescript-json/wiki/Runtime-Validators#strict-validators)
+>   - [factory functions](https://github.com/samchon/typescript-json/wiki/Runtime-Validators#factory-functions)
+>   - [comment tags](https://github.com/samchon/typescript-json/wiki/Runtime-Validators#comment-tags)
 > - **Protocol Buffer**
->   - `message()` function
->   - `decode()` function
->   - `encode()` functions
->   - comment tags
+>   - [`message()` function](https://github.com/samchon/typescript-json/wiki/Protocol-Buffer#message-function)
+>   - [`decode()` function](https://github.com/samchon/typescript-json/wiki/Protocol-Buffer#decode-function)
+>   - [`encode()` functions](https://github.com/samchon/typescript-json/wiki/Protocol-Buffer#encode-functions)
+>   - [comment tags](https://github.com/samchon/typescript-json/wiki/Protocol-Buffer#message-function#comment-tags)
 > - **JSON stringify functions**
->   - 10x faster function
->   - safe stringify functions
->   - factory functions
+>   - [10x faster function](https://github.com/samchon/typescript-json/wiki/JSON-stringify-functions#10x-faster-function)
+>   - [safe stringify functions](https://github.com/samchon/typescript-json/wiki/JSON-stringify-functions#safe-stringify-functions)
+>   - [factory functions](https://github.com/samchon/typescript-json/wiki/JSON-stringify-functions#factory-functions)
 > - **JSON schema generator**
->   - `ajv` mode
->   - `swagger` mode
->   - comment tags
+>   - [`ajv` mode](https://github.com/samchon/typescript-json/wiki/JSON-schema-generator#ajv-mode)
+>   - [`swagger` mode](https://github.com/samchon/typescript-json/wiki/JSON-schema-generator#swagger-mode)
+>   - [comment tags](https://github.com/samchon/typescript-json/wiki/JSON-schema-generator#comment-tags)
 > - **Miscellaneous functions**
->   - `clone()` functions
->   - `createObject()` function
+>   - [`clone()` functions](https://github.com/samchon/typescript-json/wiki/JSON-schema-generator#clone-functions)
+>   - [`createObject()` function](https://github.com/samchon/typescript-json/wiki/JSON-schema-generator#createobject-function)
 
 ### Runtime Validators
 ```typescript
