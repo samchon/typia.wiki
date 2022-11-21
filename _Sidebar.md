@@ -1,18 +1,18 @@
 ## Home
-  - [**Introduction**](Home#introduction)
+  - [**Introduction**](#introduction)
   - **Setup**
-    - [NPM Packages](Home#npm-packages)
-    - [tsconfig.json](Home#tsconfig.json)
-    - [vite](Home#vite)
-    - [webpack](Home#webpack)
+    - [NPM Packages](#npm-packages)
+    - [tsconfig.json](#tsconfig.json)
+    - [vite](#vite)
+    - [webpack](#webpack)
   - **Features**
-    - [Runtime Validators](Home#runtime-validators)
-    - [Protocol Buffer](Home#protocol-buffer)
-    - [JSON stringify functions](Home#json-stringify-functions)
-    - [JSON schema generator](Home#json-schema-generator)
+    - [Runtime Validators](#runtime-validators)
+    - [Protocol Buffer](#protocol-buffer)
+    - [JSON stringify functions](#json-stringify-functions)
+    - [JSON schema generator](#json-schema-generator)
   - **Appendix**
-    - [Nestia](Home#nestia)
-    - [Reactia](Home#reactia)
+    - [Nestia](#nestia)
+    - [Reactia](#reactia)
 
 ## Features
   - **Runtime Validators**
