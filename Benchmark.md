@@ -38,7 +38,7 @@ For reference, the benchmark takes about 30 minutes.
 
 > Measured on [AMD Ryzen 7 5800H](https://github.com/samchon/typescript-json/tree/master/benchmark/results/AMD%20Ryzen%207%205800H%20with%20Radeon%20Graphics#stringify)
 
-### `express` vs. `fastify`
+## `express` vs. `fastify`
 ![express vs fastify](https://github.com/samchon/typescript-json/raw/master/benchmark/results/AMD%20Ryzen%207%205800H%20with%20Radeon%20Graphics/images/stringify_po_server_pc.svg)
 
 > Measured on [AMD Ryzen 7 5800H](https://github.com/samchon/typescript-json/tree/master/benchmark/results/AMD%20Ryzen%207%205800H%20with%20Radeon%20Graphics#stringify-server)
