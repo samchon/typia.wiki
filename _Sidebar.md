@@ -1,8 +1,8 @@
 ## Setup 
-  - [NPM Packages](https://github.com/samchon/typescript-json/wiki#npm-packages)
-  - [tsconfig.json](https://github.com/samchon/typescript-json/wiki#tsconfigjson)
-  - [vite](https://github.com/samchon/typescript-json/wiki#vite)
-  - [webpack](https://github.com/samchon/typescript-json/wiki#webpack)
+  - [NPM Packages](Setup#npm-packages)
+  - [tsconfig.json](Setup#tsconfigjson)
+  - [vite](Setup#vite)
+  - [webpack](Setup#webpack)
 
 ## Features
   - **Runtime Validators**
