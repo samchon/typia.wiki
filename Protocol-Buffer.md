@@ -64,8 +64,8 @@ To avoid such unfortunate situation, use below functions instead. Those function
     - `isDecode()`: returns `null` if not matched with the type `T`.
     - `assertDecode()`: throws a `TypeGuardError` when not matched.
     - `validateDecode()`
-        - when matched, returns `IValidation.ISuccess<T>` with `value` property.
-        - when not matched, returns `IValidation.IFailure` with `errors` property.
+      - when matched, returns `IValidation.ISuccess<T>` with `value` property.
+      - when not matched, returns `IValidation.IFailure` with `errors` property.
   - Factory functions
     - `createDecode()`
     - `createIsDecode()`

@@ -9,6 +9,13 @@ export function application<
 >(): IJsonApplication;
 ```
 
+You can easily compose JSON schema through `application()` function. 
+
+By the way, the reason why you're using this `application()` is for generating a swagger documents, I recommend you to use my another library [nestia](Nestia). It will automate the swagger documents generation, by analyzing your entire backend server code.
+
+
+
+
 ## `parse()` functions
 ```typescript
 export function isParse<T>(input: string): T | null;
@@ -21,6 +28,32 @@ export function createValidateParse<T>(): (input: string) => IValidation<T>;
 ```
 
 You can safely convert JSON string to JavaScript instance with type validation.
+
+Unlike native `JSON.stringify()` function who returns any type instance, `isParse()` validates instance type after parsing and returns `null` value if the parsed value is not following the target type `T`. Of course, if the parsed value matched with type `T`, it would be directly returned.
+
+However, if you want to know the reason why the parsed value is not matched with the target type `T`, you can use `assertParse()` or `validateParse()` functions instead. Those functions also can replace the `isParse()` function when the target type `T` is *nullable* 
+
+Also, if you want to create a reusable parser function of same type, you can use factory functions instead. Choose one of below functions suitable for your purpose. Anyway, whether use the factory functions or not, never forget to specializing the generic type `T`. If you omit to specifying the generic type, compile error would be occured.
+
+  - Safe parsers
+    - `isParse()`: returns `null` if not matched with the type `T`.
+    - `assertParse()`: throws a `TypeGuardError` when not matched.
+    - `validateParse()`
+      - when matched, returns `IValidation.ISuccess<T>` with `value` property.
+      - when not matched, returns `IValidation.IFailure` with `errors` property.
+  - Factory functions
+    - `createIsParse()`
+    - `createAssertParse()`
+    - `createValidateParse()`
+
+```typescript
+export class TypeGuardError extends Error {
+    public readonly method: string;
+    public readonly path: string | undefined;
+    public readonly expected: string;
+    public readonly value: any;
+}
+```
 
 
 
