@@ -5,11 +5,11 @@
 export function message<T>(): string;
 ```
 
-`typescript-json` supports a `message()` function returning Protocol Buffer message structure as a string value. 
+`message()` function returns a Protocol Buffer message (structure) as a string value. 
 
-With this `message()` function, you can share `*.proto` files for other languages. Of course, you can utilize the Protocol Buffer messag to debug [encode()](#encode-function) and [decode()](#decode-function) functions, too. 
+With this `message()` function, you can share `*.proto` files with other languages. If you want to customize byte order or define specific type (that is not supported in the TypeScript) like `uint32`, use comment tags by following [comment tags](#comment-tags) section.
 
-If you want to customize byte order or define specific type (that is not supported in the TypeScript) like `uint32`, use comment tags by following [comment tags](#comment-tags) section.
+<!-- Also, you should know one thing: expression power of Protocol Buffer is extremely narrower than type system of TypeScript (same for other languages). Therefore, to convert Protocol Buffer to  -->
 
 ```typescript
 import TSON from "typescript-json";
@@ -44,104 +44,108 @@ const message: string = TSON.message<Member>();
 ## `decode()` function
 ```typescript
 export function decode<T>(buffer: Buffer): T;
+export function isDecode<T>(buffer: Buffer): T | null;
+export function assertDecode<T>(buffer: Buffer): T;
+export function validateDecode<T>(buffer: Buffer): IValidation<T>;
+
 export function createDecode<T>(): (buffer: Buffer) => T;
+export function createIsDecode<T>(): (buffer: Buffer) => T | null;
+export function createAssertDecode<T>(): (buffer: Buffer) => T;
+export function createValidateDecode<T>(): (buffer: Buffer) => IValidation<T>;
 ```
 
 You can `decode()` binary data of Protocol Buffer to `T` typed JavaScript instance.
 
-However, note that, expression power of Protocol Buffer message is extremely narrow. In such reason, when developer designs Protocol Buffer messages, they often have to utilize detour expressions. It would be nice if everyone designs with same detour expression, but usually each developer has their own designing style, so they all use different bypass expressions for the same type.
+However, the `decode()` function does not validate whether converted JavaScript instance is perfectly matched with the type `T` or not. For example, if a property type is a constant literal type, `decode()` function does not validate whether the value is matched with the constant literal type or not, but validate only whether type of the property value is string or not.
 
-Therefore, before using `TSON.decode()` function, I recommend you to use `TSON.message()` function before. Comparing generate message with what you've been shared, you sometimes may need to downgrade the type `T` design.
+To avoid such unfortunate situation, use below functions instead. Those functions would validate whether the converted JavaScript instance is perfectly matched with the type `T` or not. Also, if you want to create a reusable decoder function of same type, you can use factory functions instead. Choose one of below functions suitable for your purpose.
+
+  - Perfect validation
+    - `isDecode()`: returns `null` if not matched with the type `T`.
+    - `assertDecode()`: throws a `TypeGuardError` when not matched.
+    - `validateDecode()`
+        - when matched, returns `IValidation.ISuccess<T>` with `value` property.
+        - when not matched, returns `IValidation.IFailure` with `errors` property.
+  - Factory functions
+    - `createDecode()`
+    - `createIsDecode()`
+    - `createAssertDecode()`
+    - `createValidateDecode()`
 
 ```typescript
-// WHEN UNION TYPE OR MULTI DIMENSIONAL ARRAY COMES
-export type Bucket = Directory | File | Shortcut;
-export type Array3D = Array<Array<Array<number>>>;
+export class TypeGuardError extends Error {
+    public readonly method: string;
+    public readonly path: string | undefined;
+    public readonly expected: string;
+    public readonly value: any;
+}
 ```
 
-> ```protobuf
-> // PROTOCOL BUFFER CAN'T EXPRESS THEM
-> message __Main {
->     oneof value = {
->         Directory v1 = 1;
->         File v2 = 2;
->         Shortcut v3 = 3;
->     }
-> }
-> 
-> // THEREFORE, DETOUR METHOD WOULD BE USED
-> message Array3D {
->     repeat Array2D value = 1;
-> }
-> message Array2D {
->     repeat Array1D value = 1;
-> }
-> message Array1D {
->     repeat double value = 1;
-> }
-> ```
 
 
 
 ## `encode()` functions
 ```typescript
 // ENCODERS FUNCTIONS
-export function encode<T>(input: T): Uint8Array;
-export function isEncode<T>(input: T): Uint8Array | null;
-export function assertEncode<T>(input: T): Uint8Array;
-export function validateEncode<T>(input: T): IValidation<Uint8Array>;
+export function encode<T>(input: T): Buffer;
+export function isEncode<T>(input: T): Buffer | null;
+export function assertEncode<T>(input: T): Buffer;
+export function validateEncode<T>(input: T): IValidation<Buffer>;
 
 // FACTORY FUNCTIONS
-export function createEncode<T>(): (input: T) => Uint8Array;
-export function createIsEncode<T>(): (input: T) => Uint8Array | null;
-export function createAssertEncode<T>(): (input: T) => Uint8Array;
-export function createValidateEncode<T>(): (input: T) => IValidation<Uint8Array>;
+export function createEncode<T>(): (input: T) => Buffer;
+export function createIsEncode<T>(): (input: T) => Buffer | null;
+export function createAssertEncode<T>(): (input: T) => Buffer;
+export function createValidateEncode<T>(): (input: T) => IValidation<Buffer>;
 ```
 
-When you call `encode()` function of `typescript-json`, you can convert an JavaScript instance to binary data of protocol buffer spec following type `T`. 
+You can `encode()` an JavaScript instance to binary data of Protocol Buffer.
 
-Also, if you want to validate instance type before the binary data conversion, you can use `isEncode()`, `assertEncode()` or `validateEncode()` functions instead. The first, `isEncode()` function would return `null` value when parameter `input` is not following the type `T`. The second, `assertEncode()` function would throw `TypeGuardError` exception when parameter `input` is not following the type `T`. At last, `validateEncode()` function finds every detailed error reasons and returns whether `IValidation.ISuccess<Uint8Array>` or `IValidation.IFailure` instance.
+However, the `encode()` function does not validate whether `input` value is following the type `T` or not. Therefore, if `input` value is not following the type `T`, unexpected behavior or error could be happened (occured). If you want to avoid such unfortunate siutation, you can utilize below functions instead. 
 
-For reference, expression power of TypeScript type is much wider than Protocol Buffer message structure. In such reason, when converting TypeScript type to Protocol Buffer message structure, lots of detour expressions are being utillized. Therefore, before sharing binary data generated by `TSON.encode()` (especially with other languages), I recommend you to check Protocol Buffer message structure through `TSON.message()` function before. If required, you should consider downgrade design of type `T` for compability.
+Below functions validate `input` value before encoding to binary data of Protocol Buffer.
+
+  - `isEncode()`: returns `null` if `input` value is not following the type `T`.
+  - `assertEncode()`: throws a `TypeGuardError` when mismatched.
+  - `validateEncode()`
+    - when matched, returns `IValidation.ISuccess<Buffer>` with `value` property.
+    - otherse mismatched, returns `IValidation.IFailure` with `errors` property.
+
+Also, if you want to create a reusable encoder function of same type, you can use factory functions intead. Choose one of below functions suitable for your purpose. Note that, never forget to specializing target type `T`. If you omit to specifying the generic type, compile error would be occured.
+
+  - `createEncode()`
+  - `createIsEncode()`
+  - `createAssertEncode()`
+  - `createValidateEncode()`
 
 ```typescript
-// WHEN UNION TYPE OR MULTI DIMENSIONAL ARRAY COMES
-export type Bucket = Directory | File | Shortcut;
-export type Array3D = Array<Array<Array<number>>>;
+export type IValidation<T> = IValidation.ISuccess<T> | IValidation.IFailure;
+export namespace IValidation {
+    export interface ISuccess<T = unknown> {
+        success: true;
+        data: T;
+        errors: [];
+    }
+    export interface IFailure {
+        success: false;
+        errors: IError[];
+    }
+    export interface IError {
+        path: string;
+        expected: string;
+        value: any;
+    }
+}
 ```
-
-> ```protobuf
-> // PROTOCOL BUFFER CAN'T EXPRESS THEM
-> message __Main {
->     oneof value = {
->         Directory v1 = 1;
->         File v2 = 2;
->         Shortcut v3 = 3;
->     }
-> }
-> 
-> // THEREFORE, DETOUR METHOD WOULD BE USED
-> message Array3D {
->     repeat Array2D value = 1;
-> }
-> message Array2D {
->     repeat Array1D value = 1;
-> }
-> message Array1D {
->     repeat double value = 1;
-> }
-> ```
-
 
 
 
 
 ## Comment Tags
-By using comment tags, you can customize byte orders of Protocol Buffer message structure.
+By using comment tags, you can customize byte orders of Protocol Buffer message structure. 
+Also, the comments tag make using special type that is not supported in the TypeScript possible, too. Read below example code, then you may understand how to utilize the commment tags. 
 
-Also, the comments tag make using special type that is not supported in the TypeScript possible, too.
-
-Read below example code, then you may understand how to utilize the commment tags.
+About additional comment tags for data validation, read [Runtime Validators - Comment Tags](Runtime-Validators#comment-tags) section.
 
 ```typescript
 export interface ICommentTags {
@@ -195,5 +199,51 @@ export interface ICommentTags {
 >     uint64 uint64 = 6;
 >     float float = 7;
 >     double double = 8;
+> }
+> ```
+
+
+
+
+## Weaknesses
+You know what? Expression power of Protocol Buffer is extremely narrower than type system of TypeScript. For example, Protocol Buffer can't express complicate union type containing array. Also, Protocol Buffer can't express multi dimensional array type, either.
+
+In such reason, when converting TypeScript type to Protocol buffer message structure, lots of detour methods are being utilized. It would be nice if everyone designs with same detour expression, but usually each developer has their own designing style, so they all can use different bypass expressions for the same type. 
+
+Note that, this is not only story of TypeScript, but also story of most programming languages like Java or C++. Developers are always getting suffered from such detour Protocol Buffer message designing. Therefore, if you're planning to share Protocol Buffer data with other languages or other system that is not using this `typescript-json`, you have to be careful of it - impossible to ensure design consistency.
+
+Before using [decode()](#decode-function) or [encode()](#encode-functions) functions, you must check Protocol Buffer message structure through [message()](#message-function) function. During the inspection process, if required, you may consider downgrade design of type `T` to ensure consistency.
+
+```typescript
+// WHEN UNION TYPE OR MULTI DIMENSIONAL ARRAY COMES
+export type Bucket = Directory | File | Shortcut | Array3D[];
+export type Array3D = Array<Array<Array<number>>>;
+
+TSON.message<Bucket>();
+```
+
+> ```protobuf
+> // PROTOCOL BUFFER CAN'T EXPRESS THEM
+> message __Main {
+>     oneof value = {
+>         Directory v1 = 1;
+>         File v2 = 2;
+>         Shortcut v3 = 3;
+>         Array3DWrapper v4 = 4;
+>     }
+> }
+> 
+> // THEREFORE, DETOUR METHOD WOULD BE USED
+> message Array3DWrapper {
+>     repeat Array3D value = 1;
+> }
+> message Array3D {
+>     repeat Array2D value = 1;
+> }
+> message Array2D {
+>     repeat Array1D value = 1;
+> }
+> message Array1D {
+>     repeat double value = 1;
 > }
 > ```

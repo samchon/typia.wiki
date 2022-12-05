@@ -19,27 +19,28 @@ export function assertEquals<T>(input: unknown | T): T;
 export function validateEquals<T>(input: unknown | T): IValidation<T>;
 
 //----
-// SERIALIZERS
+// MARSHALING
 //----
 // JSON
 export function application<T>(): IJsonApplication; // JSON schema
 export function assertParse<T>(input: string): T; // type safe parser
 export function assertStringify<T>(input: T): string; // safe and faster
-    // isParse, validateParse, stringify, isStringify, validateStringify
+    // +) isParse, validateParse 
+    // +) stringify, isStringify, validateStringify
 
 // PROTOCOL BUFFER
-export function message<[T, U, V]>(): string; // Protocol Buffer message
+export function message<T>(): string; // Protocol Buffer message
 export function decode<T>(buffer: Buffer): T; // decode protobuf to object
 export function assertEncode<T>(input: T): Uint8Array; // safe encoder
-    // encode, isEncode, validateEncode
+    // +) encode, isEncode, validateEncode
 ```
 
 `typescript-json` is a transformer library of TypeScript, supporting below features:
 
   - Super-fast Runtime Validators
   - Protocol Buffer encoder and decoder
-  - Safer JSON parse and stringify functions
-  - JSON schema generator
+  - Safe JSON parse and fast stringify functions
+  - Protobuf/JSON schema generators
 
 All functions in `typescript-json` require **only one line**. You don't need any extra dedication like JSON schema definitions or decorator function calls. Just call `typescript-json` function with only one line like `TSON.assert<T>(input)`.
 

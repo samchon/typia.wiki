@@ -18,14 +18,12 @@
     - [`decode()` function](Protocol-Buffer#decode)
     - [`encode()` functions](Protocol-Buffer#encode)
     - [comment tags](Protocol-Buffer#comment-tags)
-  - **JSON stringify functions**
-    - [10x faster function](JSON-stringify-functions#10x-faster-function)
-    - [safe stringify functions](JSON-stringify-functions#safe-stringify-functions)
-    - [factory functions](JSON-stringify-functions#factory-functions)
-  - **JSON schema generator**
-    - [`ajv` mode](JSON-schema-generator#ajv-mode)
-    - [`swagger` mode](JSON-schema-generator#swagger-mode)
-    - [comment tags](JSON-schema-generator#comment-tags)
+    - [weaknesses](Protocol-Buffer#weaknesses)
+  - **Enhanced JSON**
+    - [JSON schema](Enhanced-JSON#json-schema)
+    - [`parse()` functions](Enhanced-JSON#parse-functions)
+    - [`stringify()` functions](Enhanced-JSON#stringify-functions)
+    - [comment tags](Enhanced-JSON#comment-tags)
 
 ## Appendix
   - **Add-on Projects**
