@@ -7,7 +7,9 @@ export function message<T>(): string;
 
 `typescript-json` supports a `message()` function returning Protocol Buffer message structure as a string value. 
 
-With this `message()` function, you can share `*.proto` files for other languages. Of course, you can utilize the Protocol Buffer messag to debug [encode()](#encode-function) and [decode()](#decode-function) functions, too. If you want to customize byte order or define specific type (that is not supported in the TypeScript) like `uint32`, use comment tags by following [comment tags](#comment-tags) section.
+With this `message()` function, you can share `*.proto` files for other languages. Of course, you can utilize the Protocol Buffer messag to debug [encode()](#encode-function) and [decode()](#decode-function) functions, too. 
+
+If you want to customize byte order or define specific type (that is not supported in the TypeScript) like `uint32`, use comment tags by following [comment tags](#comment-tags) section.
 
 ```typescript
 import TSON from "typescript-json";
