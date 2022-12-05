@@ -38,7 +38,7 @@ export function assertEncode<T>(input: T): Uint8Array; // safe encoder
 
   - Super-fast Runtime Validators
   - Protocol Buffer encoder and decoder
-  - Safer and faster JSON stringify functions
+  - Safer JSON parse and stringify functions
   - JSON schema generator
 
 All functions in `typescript-json` require **only one line**. You don't need any extra dedication like JSON schema definitions or decorator function calls. Just call `typescript-json` function with only one line like `TSON.assert<T>(input)`.
