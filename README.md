@@ -22,31 +22,29 @@ export function validateEquals<T>(input: unknown | T): IValidation<T>;
 //----
 // SERIALIZERS
 //----
-// JSON SCHEMA & STRINGIFY
+// JSON
 export function application<[T, U, V]>(): IJsonApplication; // JSON schema
-export function stringify<T>(input: T): string; // faster JSON.stringify()
-export function isStringify<T>(input: T): string | null; // safe stringify
-export function assertStringify<T>(input: T): string;
+export function assertParse<T>(input: string): T; // type safe parser
+export function assertStringify<T>(input: T): string; // safe and faster
+    // isParse, validateParse, stringify, isStringify, validateStringify
 
 // PROTOCOL BUFFER
 export function message<[T, U, V]>(): string; // Protocol Buffer message
 export function decode<T>(buffer: Buffer): T; // decode protobuf to object
-export function encode<T>(input: T): Buffer; // encode object to protobuf
-export function isEncode<T>(input: T): Buffer | null; // safe encoder
-export function assertEncode<T>(input: T): Buffer;
-
+export function assertEncode<T>(input: T): Uint8Array; // safe encoder
+    // encode, isEncode, validateEncode
 ```
 
-`typescript-json` is a transformer library of TypeScript Type, supporting below features:
+`typescript-json` is a transformer library of TypeScript, supporting below features:
 
   - Super-fast Runtime Validators
   - Protocol Buffer encoder and decoder
-  - Safer and faster JSON stringify functions
+  - Safer JSON parse and stringify functions
   - JSON schema generator
 
-All the functions in `typescript-json` require **only one line**. You don't need any extra dedication like JSON schema definition or decorator function call. Just call `typescript-json` function with only one line like `TSON.assert<T>(input)`.
+All functions in `typescript-json` require **only one line**. You don't need any extra dedication like JSON schema definitions or decorator function calls. Just call `typescript-json` function with only one line like `TSON.assert<T>(input)`.
 
-Also, as `typescript-json` performs AOT (Ahead of Time) compilation skill through transformation, its performance is much powerful than other competitive libaries. For example, when comparing validation function `is()` with other libraries, `typescript-json` is maximum **15,000x times faster** than `class-validator`.
+Also, as `typescript-json` performs AOT (Ahead of Time) compilation skill, its performance is much faster than other competitive libaries. For an example, when comparing validate function `is()` with other competitive libraries, `typescript-json` is maximum **15,000x times faster** than `class-validator`.
 
 ![Is Function Benchmark](https://github.com/samchon/typescript-json/raw/master/benchmark/results/11th%20Gen%20Intel(R)%20Core(TM)%20i5-1135G7%20%40%202.40GHz/images/is.svg)
 
