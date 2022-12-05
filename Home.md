@@ -25,11 +25,13 @@ export function validateEquals<T>(input: unknown | T): IValidation<T>;
 export function application<[T, U, V]>(): IJsonApplication; // JSON schema
 export function assertParse<T>(input: string): T; // type safe parser
 export function assertStringify<T>(input: T): string; // safe and faster
+    // isParse, validateParse, stringify, isStringify, validateStringify
 
 // PROTOCOL BUFFER
 export function message<[T, U, V]>(): string; // Protocol Buffer message
 export function decode<T>(buffer: Buffer): T; // decode protobuf to object
 export function assertEncode<T>(input: T): Uint8Array; // safe encoder
+    // encode, isEncode, validateEncode
 ```
 
 `typescript-json` is a transformer library of TypeScript, supporting below features:
