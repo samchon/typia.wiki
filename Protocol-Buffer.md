@@ -49,7 +49,7 @@ You can `decode()` binary data of Protocol Buffer to `T` typed JavaScript instan
 
 However, note that, expression power of Protocol Buffer message is extremely narrow. In such reason, when developer designs Protocol Buffer messages, they often have to utilize detour expressions. It would be nice if everyone designs with same detour expression, but usually each developer has their own designing style, so they all use different bypass expressions for the same type.
 
-Therefore, before using `TSON.decode()` function, I recommend you to use `TSON.message()` function before. Comparing generate message with what you've been shared, you sometimes may need downgrade your type `T` design.
+Therefore, before using `TSON.decode()` function, I recommend you to use `TSON.message()` function before. Comparing generate message with what you've been shared, you sometimes may need to downgrade the type `T` design.
 
 ```typescript
 // WHEN UNION TYPE OR MULTI DIMENSIONAL ARRAY COMES
