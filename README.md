@@ -177,17 +177,13 @@ For more details, please refer to the [Guide Documents (wiki)](https://github.co
 >   - [`decode()` function](https://github.com/samchon/typescript-json/wiki/Protocol-Buffer#decode-function)
 >   - [`encode()` functions](https://github.com/samchon/typescript-json/wiki/Protocol-Buffer#encode-functions)
 >   - [comment tags](https://github.com/samchon/typescript-json/wiki/Protocol-Buffer#comment-tags)
-> - **JSON stringify functions**
->   - [10x faster function](https://github.com/samchon/typescript-json/wiki/JSON-stringify-functions#10x-faster-function)
->   - [safe stringify functions](https://github.com/samchon/typescript-json/wiki/JSON-stringify-functions#safe-stringify-functions)
->   - [factory functions](https://github.com/samchon/typescript-json/wiki/JSON-stringify-functions#factory-functions)
-> - **JSON schema generator**
->   - [`ajv` mode](https://github.com/samchon/typescript-json/wiki/JSON-schema-generator#ajv-mode)
->   - [`swagger` mode](https://github.com/samchon/typescript-json/wiki/JSON-schema-generator#swagger-mode)
->   - [comment tags](https://github.com/samchon/typescript-json/wiki/JSON-schema-generator#comment-tags)
-> - **Miscellaneous functions**
->   - [`clone()` functions](https://github.com/samchon/typescript-json/wiki/Miscellaneous-functions#clone-functions)
->   - [`createObject()` function](https://github.com/samchon/typescript-json/wiki/Miscellaneous-functions#createobject-function)
+>   - [weaknesses](https://github.com/samchon/typescript-json/wiki/Protocol-Buffer#weaknesses)
+> - **Enhanced JSON**
+>   - [JSON schema](https://github.com/samchon/typescript-json/wiki/Enhanced-JSON#json-schema)
+>   - [`parse()` functions](https://github.com/samchon/typescript-json/wiki/Enhanced-JSON#parse-functions)
+>   - [`stringify()` functions](https://github.com/samchon/typescript-json/wiki/Enhanced-JSON#stringify-functions)
+>   - [comment tags](https://github.com/samchon/typescript-json/wiki/Enhanced-JSON#comment-tags)
+
 
 ### Runtime Validators
 ```typescript

@@ -20,8 +20,16 @@ export function createAssertParse<T>(): (input: string) => T;
 export function createValidateParse<T>(): (input: string) => IValidation<T>;
 ```
 
+You can safely convert JSON string to JavaScript instance with type validation.
+
+
+
 
 ## `stringify()` functions
+![JSON conversion speed on each CPU](https://github.com/samchon/typescript-json/raw/master/benchmark/results/11th%20Gen%20Intel(R)%20Core(TM)%20i5-1135G7%20%40%202.40GHz/images/stringify.svg)
+
+> Measured on [Intel i5-1135g7, Surface Pro 8](https://github.com/samchon/typescript-json/tree/master/benchmark/results/11th%20Gen%20Intel(R)%20Core(TM)%20i5-1135G7%20%40%202.40GHz#stringify)
+
 ```typescript
 export function stringify<T>(input: T): string;
 export function isStringify<T>(input: T): string | null;
@@ -33,6 +41,47 @@ export function createIsStringify<T>(): (input: T) => string | null;
 export function createAssertStringify<T>(): (input: T) => string;
 export function createValidateStringify<T>(): (input: T) => IValidation<string>;
 ```
+
+When you call `TSON.stringify()` function instead of the native `JSON.stringify()`, the JSON conversion time would be 8x times faster. Also, you can perform such super-fast JSON string conversion vey easily, with only one line: `TSON.stringify<T>(input)`.
+
+However, the `encode()` function does not validate whether `input` value is following the type `T` or not. Therefore, if `input` value is not following the type `T`, unexpected behavior or error could be happened (occured). If you want to avoid such unfortunate siutation, you can utilize below functions instead. 
+
+Below functions validate `input` value before JSON string conversion.
+
+  - `isStringify()`: returns `null` if `input` value is not following the type `T`.
+  - `assertStringify()`: throws a `TypeGuardError` when mismatched.
+  - `validateStringify()`
+    - when matched, returns `IValidation.ISuccess<string>` with `value` property.
+    - otherse mismatched, returns `IValidation.IFailure` with `errors` property.
+
+Also, if you want to create a reusable encoder function of same type, you can use factory functions intead. Choose one of below functions suitable for your purpose. Note that, never forget to specializing target type `T`. If you omit to specifying the generic type, compile error would be occured.
+
+  - `createStringify()`
+  - `createIsStringify()`
+  - `createAssertStringify()`
+  - `createValidateStringify()`
+
+```typescript
+export type IValidation<T> = IValidation.ISuccess<T> | IValidation.IFailure;
+export namespace IValidation {
+    export interface ISuccess<T = unknown> {
+        success: true;
+        data: T;
+        errors: [];
+    }
+    export interface IFailure {
+        success: false;
+        errors: IError[];
+    }
+    export interface IError {
+        path: string;
+        expected: string;
+        value: any;
+    }
+}
+```
+
+
 
 
 ## Comment Tags
