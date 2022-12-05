@@ -22,7 +22,7 @@ export function validateEquals<T>(input: unknown | T): IValidation<T>;
 // SERIALIZERS
 //----
 // JSON
-export function application<[T, U, V]>(): IJsonApplication; // JSON schema
+export function application<T>(): IJsonApplication; // JSON schema
 export function assertParse<T>(input: string): T; // type safe parser
 export function assertStringify<T>(input: T): string; // safe and faster
     // isParse, validateParse, stringify, isStringify, validateStringify
