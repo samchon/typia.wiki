@@ -17,9 +17,13 @@ interface Member {
      * @type uint32
      */
     id: number;
+
+    /**
+     * @byteOrder 4
+     */
+    age: number;
     name: string;
     email: string;
-    age: number;
 }
 const message: string = TSON.message<Member>();
 ```
@@ -43,7 +47,37 @@ export function createDecode<T>(): (buffer: Buffer) => T;
 
 You can `decode()` binary data of Protocol Buffer to `T` typed JavaScript instance.
 
-However, note that, 
+However, note that, expression power of Protocol Buffer message is extremely narrow. In such reason, when developer designs Protocol Buffer messages, they often have to utilize detour expressions. It would be nice if everyone designs with same detour expression, but usually each developer has their own designing style, so they all use different bypass expressions for the same type.
+
+Therefore, before using `TSON.decode()` function, I recommend you to use `TSON.message()` function before. Comparing generate message with what you've been shared, you sometimes may need downgrade your type `T` design.
+
+```typescript
+// WHEN UNION TYPE OR MULTI DIMENSIONAL ARRAY COMES
+export type Bucket = Directory | File | Shortcut;
+export type Array3D = Array<Array<Array<number>>>;
+```
+
+> ```protobuf
+> // PROTOCOL BUFFER CAN'T EXPRESS THEM
+> message __Main {
+>     oneof value = {
+>         Directory v1 = 1;
+>         File v2 = 2;
+>         Shortcut v3 = 3;
+>     }
+> }
+> 
+> // THEREFORE, DETOUR METHOD WOULD BE USED
+> message Array3D {
+>     repeat Array2D value = 1;
+> }
+> message Array2D {
+>     repeat Array1D value = 1;
+> }
+> message Array1D {
+>     repeat double value = 1;
+> }
+> ```
 
 
 
