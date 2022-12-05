@@ -77,7 +77,7 @@ export function createValidateStringify<T>(): (input: T) => IValidation<string>;
 
 When you call `TSON.stringify()` function instead of the native `JSON.stringify()`, the JSON conversion time would be 8x times faster. Also, you can perform such super-fast JSON string conversion vey easily, with only one line: `TSON.stringify<T>(input)`.
 
-However, the `encode()` function does not validate whether `input` value is following the type `T` or not. Therefore, if `input` value is not following the type `T`, unexpected behavior or error could be happened (occured). If you want to avoid such unfortunate siutation, you can utilize below functions instead. 
+However, the `stringify()` function does not validate whether `input` value is following the type `T` or not. Therefore, if `input` value is not following the type `T`, unexpected behavior or error could be happened (occured). If you want to avoid such unfortunate siutation, you can utilize below functions instead. 
 
 Below functions validate `input` value before JSON string conversion.
 
