@@ -30,8 +30,9 @@ export function assertStringify<T>(input: T): string; // safe and faster
 
 // PROTOCOL BUFFER
 export function message<T>(): string; // Protocol Buffer message
-export function decode<T>(buffer: Buffer): T; // decode protobuf to object
+export function assertDecode<T>(buffer: Buffer): T; // safe decoder
 export function assertEncode<T>(input: T): Uint8Array; // safe encoder
+    // +) decode, isDecode, validateDecode
     // +) encode, isEncode, validateEncode
 ```
 
