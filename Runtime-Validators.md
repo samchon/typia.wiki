@@ -7,7 +7,7 @@ export function validate<T>(input: unknown | T): IValidation<T>;
 
 With `typescript-json`, you can validate instance type very easily, with only one line. Unlike other validation libraries requiring extra dedications like JSON schema definition or surplus decorator function call, `typescript-json` needs only pure TypeScript type.
 
-Also, such only one line validation is extremely faster than other validator libraries. Comparing with `class-validator` who is the most famous in TypeScript backend delopers with `NestJS`, `typescript-json` is maximum 15,000x times faster than `class-validator`.
+Also, such only one line validation is extremely faster than other validator libraries. Comparing with `class-validator` who is the most famous in TypeScript backend developers with `NestJS`, `typescript-json` is maximum 15,000x times faster than `class-validator`.
 
 Furthermore, advantages of `typescript-json` do not stop at ease of use and superfast validation speed, but also extend to stability. As `typescript-json` supports every TypeScript type spec, it can validate complicate union type that other validator libraries never can handle like below.
 
@@ -41,9 +41,9 @@ export function is<T>(input: unknown): input is T;
 export function is<T>(input: T): boolean;
 ```
 
-`typescript-json` supports a simple `is()` function returning `boolean` value whether parameter `input` is following the type `T` or not. When the `input` value is matched with the type `T`, it would be automatically casted to the type `T`, too. 
+`typescript-json` supports a simple `is()` function returning `boolean` value. The returned `boolean` value means whether parameter `input` is following the type `T` or not. Also, when the `input` value is matched with the type `T`, it would be automatically casted to the type `T`, too. 
 
-You can utilize this `is()` function wth only one line, just like below:
+You can utilize this `is()` function with only one line, just like below:
 
 ```typescript
 import TSON from "typescript-json";
@@ -66,9 +66,9 @@ console.log(exact);
 > false
 > ```
 
-However, as this `is()` function returns only `boolean` value, you can't know what's wrong with the `input` parameter, when it's not following the type `T`. To know the reason why, you can use [assert()](#assert-function) or [validate()](#validate-function) function instead.
+However, as this `is()` function returns only `boolean` value, you can't know what's wrong with the `input` parameter, when it's not following the type `T`. To know the detailed reason why, you can use [assert()](#assert-function) and [validate()](#validate-function) functions instead.
 
-Also, if you want much strict validator function that even does not allow any superfluous property not listed on the type `T`, you can use [strict validators](#strict-validators) like `equals()` function intead.
+Also, if you want much strict validator function that even does not allow any superfluous property not listed on the type `T`, you can use [strict validators](#strict-validators) like `equals()` function instead.
 
 
 
@@ -86,7 +86,7 @@ export class TypeGuardError extends Error {
 }
 ```
 
-`assert()` function throws `TypeGuardError` exception when parameter `input` instance is not following the type `T`. The `TypeGuardError` exception would store the first type error information had met in the validation.
+`assert()` function throws `TypeGuardError` exception when parameter `input` instance is not following the type `T`. The `TypeGuardError` exception would store the first type error information had met in the validation process.
 
 ```typescript
 import TSON from "typescript-json";
@@ -113,9 +113,9 @@ try {
 > $input.id number null
 > ```
 
-However, as this `assert()` function detects only the first type error of the `input` parameter, you can't know all the reasons why the `input` parameter is not following the type `T`. To know all the reasons, you can use [validate()](#validate-function) function instead.
+However, as this `assert()` function detects only the first type error of the `input` parameter, you can't know all the detailed reasons why the `input` parameter is not following the type `T`. To know all the detailed reasons, you can use [validate()](#validate-function) function instead.
 
-By the way, you can find that some other validator libraries (`typebox` and `ajv`) are following speed of `typescript-json` in the [`is()` function](#is-function) benchmark. However, from this `assert()` function, any validator library can't follow this `typescript-json`'s speed.
+By the way, you can find that some other validator libraries (`typebox` and `ajv`) are following speed of `typescript-json` in the [`is()` function](#is-function) benchmark. However, from this `assert()` function, any other validator library can't follow this `typescript-json`'s speed.
 
 ![Super-fast runtime validator](https://github.com/samchon/typescript-json/raw/master/benchmark/results/AMD%20Ryzen%207%205800H%20with%20Radeon%20Graphics/images/assert_po_iterate_pc.svg)
 
@@ -267,7 +267,7 @@ export interface TagExample {
 
     /**
      * If two-dimensional array comes, length limit would work for 
-     * both 1st and 2nd level arraies. Also using additional tags 
+     * both 1st and 2nd level arrays. Also using additional tags 
      * for each item (string) would still work.
      * 
      * @items (5, 10)
