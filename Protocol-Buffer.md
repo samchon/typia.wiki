@@ -30,7 +30,7 @@ interface Member {
 const message: string = TSON.message<Member>();
 ```
 
-> ```bash
+> ```proto
 > message Member {
 >     uint32 id = 1;
 >     string name = 2;
@@ -217,7 +217,7 @@ Before using [decode()](#decode-function) or [encode()](#encode-functions) funct
 ```typescript
 // WHEN UNION TYPE OR MULTI DIMENSIONAL ARRAY COMES
 export type Bucket = Directory | File[] | Array2D[];
-export type Array3D = Array<Array<Array<number>>>;
+export type Array2D = Array<Array<number>>;
 
 TSON.message<Bucket>();
 ```
