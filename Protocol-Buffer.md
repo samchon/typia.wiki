@@ -32,10 +32,10 @@ const message: string = TSON.message<Member>();
 
 > ```bash
 > message Member {
->   uint32 id = 1;
->   string name = 2;
->   string email = 3;
->   double age = 4;
+>     uint32 id = 1;
+>     string name = 2;
+>     string email = 3;
+>     double age = 4;
 > }
 > ```
 
@@ -216,7 +216,7 @@ Before using [decode()](#decode-function) or [encode()](#encode-functions) funct
 
 ```typescript
 // WHEN UNION TYPE OR MULTI DIMENSIONAL ARRAY COMES
-export type Bucket = Directory | File | Shortcut | Array3D[];
+export type Bucket = Directory | File[] | Array2D[];
 export type Array3D = Array<Array<Array<number>>>;
 
 TSON.message<Bucket>();
@@ -227,23 +227,22 @@ TSON.message<Bucket>();
 > message __Main {
 >     oneof value = {
 >         Directory v1 = 1;
->         File v2 = 2;
->         Shortcut v3 = 3;
->         Array3DWrapper v4 = 4;
+>         ArrayOfFile v2 = 2;
+>         ArrayOfArray2D v3 = 3;
 >     }
 > }
 > 
 > // THEREFORE, DETOUR METHOD WOULD BE USED
-> message Array3DWrapper {
->     repeat Array3D value = 1;
+> message ArrayOfFile {
+>     repeated File value = 1;
 > }
-> message Array3D {
->     repeat Array2D value = 1;
+> message ArrayOfArray2D {
+>     repeated Array2D value = 1;
 > }
 > message Array2D {
->     repeat Array1D value = 1;
+>     repeated Array1D value = 1;
 > }
 > message Array1D {
->     repeat double value = 1;
+>     repeated double value = 1;
 > }
 > ```
