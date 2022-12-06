@@ -43,15 +43,15 @@ const message: string = TSON.message<Member>();
 
 ## `decode()` function
 ```typescript
-export function decode<T>(buffer: Buffer): T;
-export function isDecode<T>(buffer: Buffer): T | null;
-export function assertDecode<T>(buffer: Buffer): T;
-export function validateDecode<T>(buffer: Buffer): IValidation<T>;
+export function decode<T>(buffer: Uint8Array): T;
+export function isDecode<T>(buffer: Uint8Array): T | null;
+export function assertDecode<T>(buffer: Uint8Array): T;
+export function validateDecode<T>(buffer: Uint8Array): IValidation<T>;
 
-export function createDecode<T>(): (buffer: Buffer) => T;
-export function createIsDecode<T>(): (buffer: Buffer) => T | null;
-export function createAssertDecode<T>(): (buffer: Buffer) => T;
-export function createValidateDecode<T>(): (buffer: Buffer) => IValidation<T>;
+export function createDecode<T>(): (buffer: Uint8Array) => T;
+export function createIsDecode<T>(): (buffer: Uint8Array) => T | null;
+export function createAssertDecode<T>(): (buffer: Uint8Array) => T;
+export function createValidateDecode<T>(): (buffer: Uint8Array) => IValidation<T>;
 ```
 
 You can `decode()` binary data of Protocol Buffer to `T` typed JavaScript instance.
@@ -87,16 +87,16 @@ export class TypeGuardError extends Error {
 ## `encode()` functions
 ```typescript
 // ENCODERS FUNCTIONS
-export function encode<T>(input: T): Buffer;
-export function isEncode<T>(input: T): Buffer | null;
-export function assertEncode<T>(input: T): Buffer;
-export function validateEncode<T>(input: T): IValidation<Buffer>;
+export function encode<T>(input: T): Uint8Array;
+export function isEncode<T>(input: T): Uint8Array | null;
+export function assertEncode<T>(input: T): Uint8Array;
+export function validateEncode<T>(input: T): IValidation<Uint8Array>;
 
 // FACTORY FUNCTIONS
-export function createEncode<T>(): (input: T) => Buffer;
-export function createIsEncode<T>(): (input: T) => Buffer | null;
-export function createAssertEncode<T>(): (input: T) => Buffer;
-export function createValidateEncode<T>(): (input: T) => IValidation<Buffer>;
+export function createEncode<T>(): (input: T) => Uint8Array;
+export function createIsEncode<T>(): (input: T) => Uint8Array | null;
+export function createAssertEncode<T>(): (input: T) => Uint8Array;
+export function createValidateEncode<T>(): (input: T) => IValidation<Uint8Array>;
 ```
 
 You can `encode()` an JavaScript instance to binary data of Protocol Buffer.
