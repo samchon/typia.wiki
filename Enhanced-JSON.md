@@ -9,10 +9,19 @@ export function application<
 >(): IJsonApplication;
 ```
 
-You can easily compose JSON schema through `application()` function. 
+You can easily compose JSON schema through `application()` function.
+
+To generate a JSON schema through the `application()` function, you should specialize at leat two generic arguments, `Types` and `Purpose`. Target types must be capsuled in a tuple (array) type. Also, select one of `ajv` or `swagger` following your `Purpose`. About `IJsonApplication` type, read below definitions:
+
+  - [IJsonApplication.ts](https://github.com/samchon/typescript-json/blob/master/src/schemas/IJsonApplication.ts)
+  - [IJsonComponents.ts](https://github.com/samchon/typescript-json/blob/master/src/schemas/IJsonComponents.ts)
+  - [IJsonSchema.ts](https://github.com/samchon/typescript-json/blob/master/src/schemas/IJsonSchema.ts)
+
+Also, you can utilize comment tags for filling special properties of JSON schema like `title` or `format`. Furthermore, defining special types like `int` that is not supported in TypeScript through comment tags are also possible. About those comment tags, read [comment tags](#comment-tags) section.
 
 By the way, the reason why you're using this `application()` is for generating a swagger documents, I recommend you to use my another library [nestia](Nestia). It will automate the swagger documents generation, by analyzing your entire backend server code.
 
+> For reference, different between `ajv` and `swagger` of JSON schema is on whether supporting tuple and pattern property types or not. `ajv` supports them, but `swagger` does not. Therefore, when you've defined a tuple type or template literal key type, they would be converted to union array type and just a string key type in `swagger` mode JSON schema.
 
 
 
