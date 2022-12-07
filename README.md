@@ -31,8 +31,9 @@ export function assertStringify<T>(input: T): string; // safe and faster
 
 // PROTOCOL BUFFER
 export function message<T>(): string; // Protocol Buffer message
-export function decode<T>(buffer: Buffer): T; // decode protobuf to object
+export function assertDecode<T>(buffer: Buffer): T; // safe decoder
 export function assertEncode<T>(input: T): Uint8Array; // safe encoder
+    // +) decode, isDecode, validateDecode
     // +) encode, isEncode, validateEncode
 ```
 
@@ -250,13 +251,23 @@ Components               | `TSON` | `TypeBox` | `ajv` | `io-ts` | `zod` | `C.V.`
 // PROTOCOL BUFFER MESSAGE
 export function message<T>(): string;
 
-// ENCODING & DECODING
-export function encode<T>(input: T): Buffer;
-export function decode<T>(buffer: Buffer): T;
+// ENCODE FUNCTIONS
+export function encode<T>(input: T): Uint8Array;
+export function isEncode<T>(input: T): Uint8Array | null;
+export function assertEncode<T>(input: T): Uint8Array;
+export function validateEncode<T>(input: T): IValidation<Uint8Array>;
 
-// SAFE ENCODERS WITH TYPE VALIDATION
-export function isEncode<T>(input: T): Buffer | null;
-export function assertEncode<T>(input: T): Buffer;
+// DECODE FUNCTIONS
+export function decode<T>(buffer: Uint8Array): T;
+export function isDecode<T>(buffer: Uint8Array): T | null;
+export function assertDecode<T>(buffer: Uint8Array): T;
+export function validateDecode<T>(buffer: Uint8Array): IValidation<T>;
+
+// FACTORY FUNCTIONS
+export function createDecode<T>(): (input: Uint8Array) => T;
+export function createEncode<T>(): (input: T) => Uint8Array;
+    // +) createIsDecode, createAssertDecode, createValidateDecode
+    // +) createIsEncode, createAssertEncode, createValidateEncode
 ```
 
 With `typescript-json`, you can use Protocol Buffer very easily.
@@ -265,17 +276,34 @@ When you want to decode protocol buffer to JavaScript object of specific type `T
 
 Also, you can easily generate protocol buffer message definition with `message()` function. It would be useful when you want to generate protocol buffer message definition for other language users. Of course, it also can be utilized for message debugging before `encode()` or `decode()`.
 
-### JSON stringify functions
+### JSON functions
 ```typescript
-// FASTER STRINGIFY FUNCTIONS
-export function stringify<T>(input: T): string; // not type safe, but fastest
-export function isStringify<T>(input: T): string | null; // wrong type -> null
-export function assertStringify<T>(input: T): string; // throws `TypeGuardError`
+// JSON SCHEMA GENERATOR
+export function application<
+    Types extends unknown[],
+    Purpose extends "swagger" | "ajv" = "swagger",
+    Prefix extends string = Purpose extends "swagger"
+        ? "#/components/schemas"
+        : "components#/schemas",
+>(): IJsonApplication;
 
-// REUSABLE FACTORY FUNCTIONS
+// SAFE PARSER FUNCTIONS
+export function parse<T>(input: string): T;
+export function isParse<T>(input: string): T | null;
+export function assertParse<T>(input: string): T;
+export function validateParse<T>(input: string): IValidation<T>;
+
+// FASTER STRINGIFY FUNCTIONS
+export function stringify<T>(input: T): string;
+export function isStringify<T>(input: T): string | null;
+export function assertStringify<T>(input: T): string;
+export function validateStringify<T>(input: T): IValidation<string>;
+
+// FACTORY FUNCTIONS
+export function createParse<T>(): (input: string) => T;
 export function createStringify<T>(): (input: T) => string;
-export function createAssertStringify<T>(): (input: T) => string;
-export function createIsStringify<T>(): (input: T) => string | null;
+    // +) createIsParse, createAssertParse, createValidateParse
+    // +) createIsStringify, createAssertStringify, createValidateStringify
 ```
 
 `typescript-json` supports (type safe) JSON stringify function and even faster than native.
@@ -285,23 +313,6 @@ When you call `TSON.stringify()` function instead of the native `JSON.stringify(
 ![JSON string conversion speed](https://github.com/samchon/typescript-json/raw/master/benchmark/results/AMD%20Ryzen%207%205800H%20with%20Radeon%20Graphics/images/stringify.svg)
 
 > Measured on [AMD R7 5800H](https://github.com/samchon/typescript-json/tree/master/benchmark/results/AMD%20Ryzen%207%205800H%20with%20Radeon%20Graphics#stringify)
-
-### JSON Schema Generator
-```typescript
-export function application<
-    Types extends unknown[],
-    Purpose extends "swagger" | "ajv" = "swagger",
-    Prefix extends string = Purpose extends "swagger"
-        ? "#/components/schemas"
-        : "components#/schemas",
->(): IJsonApplication;
-```
-
-`typescript-json` even supports JSON schema application generator.
-
-When you need to share your TypeScript type schema to other languages, this `TSON.application()` fnction would be useful like [TSON.message()](#protocol-buffer) function was. It generates JSON schema definition by analyzing your `Types`. Therefore, with `TSON.application()` function, you don't need to write JSON schema definition manually.
-
-By the way, the reason why you're using this `application()` is for generating a swagger documents, I recommend you to use my another library [nestia](#nestia) instead. It will automate the swagger documents generation, by analyzing your entire backend server code.
 
 
 

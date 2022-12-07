@@ -127,3 +127,123 @@ export namespace IValidation {
 
 
 ## Comment Tags
+You can utilize comments and comment tags to constructing special fields of JSON schema. 
+
+If you write any comment on a property, it would fill `IJsonSchema.description` field. When you write a comment tag starting with `@` symbol, it would be converted to proper special fields of JSON schema considering its type. Also, all of such comment tags would be stored in the `x-tson-jsDocTags` for 3rd party libraries.
+
+Let's read [IJsonSchema.ts](https://github.com/samchon/typescript-json/blob/master/src/schemas/IJsonSchema.ts) code again and try to guess where each comment tags would be stored in. I think it may not such hard. Of course, if you want to utilize comment tags for validation process in [parse](#parse-functions) and [stringify](#stringify-functions) functions, you can use both JSON schema and [Runtime Validator - Comment Tags](Runtime-Validators#comment-tags), at the same time.
+
+  - Supported comment tags
+    - common
+      - `@deprecated`
+      - `@title {string}`
+    - number
+      - `@type {"int"|"uint"}`
+      - `@minimum {number}`
+      - `@maximum {number}`
+      - `@exclusiveMinimum {number}`
+      - `@exclusiveMaximum {number}`
+      - `@multipleOf {number}`
+    - string
+      - `@minLength {number}`
+      - `@maxLength {number}`
+      - `@pattern {regex}`
+      - `@format {keyword}` - [list of keywords](https://opis.io/json-schema/2.x/formats.html)
+    - array
+      - `@minItems {number}`
+      - `@maxItems {number}`
+
+```typescript
+import { IJsDocTagInfo } from "../metadata/IJsDocTagInfo";
+import { IMetadataTag } from "../metadata/IMetadataTag";
+
+import { Atomic } from "../typings/Atomic";
+
+export type IJsonSchema = IJsonSchema.NotUnknown | IJsonSchema.IUnknown;
+export namespace IJsonSchema {
+    export type NotUnknown =
+        | IEnumeration<"boolean">
+        | IEnumeration<"number">
+        | IEnumeration<"bigint">
+        | IEnumeration<"string">
+        | IBoolean
+        | INumber
+        | IBigInt
+        | IString
+        | IArray
+        | ITuple
+        | IOneOf
+        | IReference
+        | IRecursiveReference
+        | INullOnly;
+
+    /* -----------------------------------------------------------
+        ATOMICS
+    ----------------------------------------------------------- */
+    export interface IEnumeration<Literal extends Atomic.Literal>
+        extends IAtomic<Literal> {
+        enum: Array<Atomic.Mapper[Literal]>;
+    }
+    export interface IAtomic<Literal extends Atomic.Literal>
+        extends ISignificant<Literal> {
+        default?: Atomic.Mapper[Literal];
+    }
+    export interface IString extends IAtomic<"string"> {
+        minLength?: number;
+        maxLength?: number;
+        pattern?: string;
+        format?: string;
+    }
+    export interface INumber extends IAtomic<"number" | "integer"> {
+        minimum?: number;
+        maximum?: number;
+        exclusiveMinimum?: number;
+        exclusiveMaximum?: number;
+        multipleOf?: number;
+    }
+    export interface IBoolean extends IAtomic<"boolean"> {}
+    export interface IBigInt extends IAtomic<"bigint"> {}
+
+    /* -----------------------------------------------------------
+        OBJECTS
+    ----------------------------------------------------------- */
+    export interface IArray extends ISignificant<"array"> {
+        items: IJsonSchema;
+        minItems?: number;
+        maxItems?: number;
+    }
+    export interface ITuple extends ISignificant<"array"> {
+        items: IJsonSchema[];
+    }
+    export interface IReference extends IAttribute {
+        $ref: string;
+    }
+    export interface IRecursiveReference extends IAttribute {
+        $recursiveRef: string;
+    }
+    export interface INullOnly extends IAttribute {
+        type: "null";
+    }
+
+    /* -----------------------------------------------------------
+        MISCELLANEOUS
+    ----------------------------------------------------------- */
+    export interface IOneOf extends IAttribute {
+        oneOf: IJsonSchema[];
+    }
+    export interface IUnknown {}
+
+    export interface ISignificant<Literal extends string> extends IAttribute {
+        type: Literal;
+        nullable: boolean;
+    }
+    export interface IAttribute {
+        deprecated?: boolean;
+        title?: string;
+        description?: string;
+        "x-tson-metaTags"?: IMetadataTag[];
+        "x-tson-jsDocTags"?: IJsDocTagInfo[];
+        "x-tson-required"?: boolean;
+    }
+}
+```

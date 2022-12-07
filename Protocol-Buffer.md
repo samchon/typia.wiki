@@ -145,7 +145,7 @@ export namespace IValidation {
 By using comment tags, you can customize byte orders of Protocol Buffer message structure. 
 Also, the comments tag make using special type that is not supported in the TypeScript possible, too. Read below example code, then you may understand how to utilize the commment tags. 
 
-About additional comment tags for data validation, read [Runtime Validators - Comment Tags](Runtime-Validators#comment-tags) section.
+Let's read below example code, then you may understand how to use it. Of course, if you want to utilize comment tags for validation process in [decode](#decode-functions) and [encode](#encode-functions) functions, you can use both Protocol Buffer tags and [Runtime Validators - Comment Tags](Runtime-Validators#comment-tags), at the same time.
 
 ```typescript
 export interface ICommentTags {

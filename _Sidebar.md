@@ -13,17 +13,17 @@
     - [strict validtors](Runtime-Validators#strict-validators)
     - [factory functions](Runtime-Validators#factory-functions)
     - [comment tags](Runtime-Validators#comment-tags)
+  - **Enhanced JSON**
+    - [JSON schema](Enhanced-JSON#json-schema)
+    - [`parse()` functions](Enhanced-JSON#parse-functions)
+    - [`stringify()` functions](Enhanced-JSON#stringify-functions)
+    - [comment tags](Enhanced-JSON#comment-tags)
   - **Protocol Buffer**
     - [`message()` function](Protocol-Buffer#message-function)
     - [`decode()` function](Protocol-Buffer#decode)
     - [`encode()` functions](Protocol-Buffer#encode)
     - [comment tags](Protocol-Buffer#comment-tags)
     - [weaknesses](Protocol-Buffer#weaknesses)
-  - **Enhanced JSON**
-    - [JSON schema](Enhanced-JSON#json-schema)
-    - [`parse()` functions](Enhanced-JSON#parse-functions)
-    - [`stringify()` functions](Enhanced-JSON#stringify-functions)
-    - [comment tags](Enhanced-JSON#comment-tags)
 
 ## Appendix
   - **Add-on Projects**

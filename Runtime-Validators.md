@@ -225,19 +225,16 @@ Also, don't worry about taking a mistake on using those comment tags. In that ca
 Tag Kind | Target Type
 ------------|-----------------
 `@type {"int"\|"uint"}` | number
-`@range (number, number]` | number
 `@minimum {number}` | number
 `@maximum {number}` | number
 `@exclusiveMinimum {number}` | number
 `@exclusiveMaximum {number}` | number
 `@multipleOf {number}` | number
 `@step {number}` | number
-`@length {number} \| [number, number)` | string
 `@minLength {number}` | string
 `@maxLength {number}` | string
 `@format {"email"\|"uuid"\|"url"\|"ipv4"\|"ipv6"}` | string
 `@pattern {string}` | string
-`@items {number} \| [number, number)` | array
 `@minItems {number}` | array
 `@maxItems {number}` | array
 
