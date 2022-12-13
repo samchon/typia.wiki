@@ -1,4 +1,5 @@
 ## Setup 
+  - [Setup Wizard](Setup#setup-wizard)
   - [NPM Packages](Setup#npm-packages)
   - [tsconfig.json](Setup#tsconfigjson)
   - [vite](Setup#vite)
@@ -36,6 +37,6 @@
     - [stringify functions](Benchmarks#stringify-functions)
     - [`express` vs. `fastify`](Benchmarks#express-vs-fastify)
   - **Articles**
-    - [1,000x faster validator](https://dev.to/samchon/typescript-json-is-10-1000x-times-faster-than-zod-and-io-ts-8n6)
+    - [1,000x faster validator](https://dev.to/samchon/typia-is-10-1000x-times-faster-than-zod-and-io-ts-8n6)
     - [10x faster `stringify()`, even type safe](https://dev.to/samchon/i-made-10x-faster-jsonstringify-functions-even-type-safe-2eme)
     - [TLDR Newsletters (2022-10-27)](https://tldr.tech/tech/newsletter/2022-10-27)

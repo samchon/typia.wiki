@@ -12,7 +12,7 @@ With this `message()` function, you can share `*.proto` files with other languag
 <!-- Also, you should know one thing: expression power of Protocol Buffer is extremely narrower than type system of TypeScript (same for other languages). Therefore, to convert Protocol Buffer to  -->
 
 ```typescript
-import TSON from "typescript-json";
+import typia from "typia";
 
 interface Member {
     /**
@@ -27,7 +27,7 @@ interface Member {
     name: string;
     email: string;
 }
-const message: string = TSON.message<Member>();
+const message: string = typia.message<Member>();
 ```
 
 > ```proto
@@ -210,7 +210,7 @@ You know what? Expression power of Protocol Buffer is extremely narrower than ty
 
 In such reason, when converting TypeScript type to Protocol buffer message structure, lots of detour methods are being utilized. It would be nice if everyone designs with same detour expression, but usually each developer has their own designing style, so they all can use different bypass expressions for the same type. 
 
-Note that, this is not only story of TypeScript, but also story of most programming languages like Java or C++. Developers are always getting suffered from such detour Protocol Buffer message designing. Therefore, if you're planning to share Protocol Buffer data with other languages or other system that is not using this `typescript-json`, you have to be careful of it - impossible to ensure design consistency.
+Note that, this is not only story of TypeScript, but also story of most programming languages like Java or C++. Developers are always getting suffered from such detour Protocol Buffer message designing. Therefore, if you're planning to share Protocol Buffer data with other languages or other system that is not using this `typia`, you have to be careful of it - impossible to ensure design consistency.
 
 Before using [decode()](#decode-function) or [encode()](#encode-functions) functions, you must check Protocol Buffer message structure through [message()](#message-function) function. During the inspection process, if required, you may consider downgrade design of type `T` to ensure consistency.
 
@@ -219,7 +219,7 @@ Before using [decode()](#decode-function) or [encode()](#encode-functions) funct
 export type Bucket = Directory | File[] | Array2D[];
 export type Array2D = Array<Array<number>>;
 
-TSON.message<Bucket>();
+typia.message<Bucket>();
 ```
 
 > ```protobuf

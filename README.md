@@ -1,9 +1,9 @@
 ## Introduction
-[![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/samchon/typescript-json/blob/master/LICENSE)
-[![npm version](https://img.shields.io/npm/v/typescript-json.svg)](https://www.npmjs.com/package/typescript-json)
-[![Downloads](https://img.shields.io/npm/dm/typescript-json.svg)](https://www.npmjs.com/package/typescript-json)
-[![Build Status](https://github.com/samchon/typescript-json/workflows/build/badge.svg)](https://github.com/samchon/typescript-json/actions?query=workflow%3Abuild)
-[![Guide Documents](https://img.shields.io/badge/wiki-documentation-forestgreen)](https://github.com/samchon/typescript-json/wiki)
+[![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/samchon/typia/blob/master/LICENSE)
+[![npm version](https://img.shields.io/npm/v/typia.svg)](https://www.npmjs.com/package/typia)
+[![Downloads](https://img.shields.io/npm/dm/typia.svg)](https://www.npmjs.com/package/typia)
+[![Build Status](https://github.com/samchon/typia/workflows/build/badge.svg)](https://github.com/samchon/typia/actions?query=workflow%3Abuild)
+[![Guide Documents](https://img.shields.io/badge/wiki-documentation-forestgreen)](https://github.com/samchon/typia/wiki)
 
 ```typescript
 //----
@@ -37,32 +37,32 @@ export function assertEncode<T>(input: T): Uint8Array; // safe encoder
     // +) encode, isEncode, validateEncode
 ```
 
-`typescript-json` is a transformer library of TypeScript, supporting below features:
+`typia` is a transformer library of TypeScript, supporting below features:
 
   - Super-fast Runtime Validators
   - Protocol Buffer encoder and decoder
   - Safe JSON parse and fast stringify functions
   - Protobuf/JSON schema generators
 
-All functions in `typescript-json` require **only one line**. You don't need any extra dedication like JSON schema definitions or decorator function calls. Just call `typescript-json` function with only one line like `TSON.assert<T>(input)`.
+All functions in `typia` require **only one line**. You don't need any extra dedication like JSON schema definitions or decorator function calls. Just call `typia` function with only one line like `typia.assert<T>(input)`.
 
-Also, as `typescript-json` performs AOT (Ahead of Time) compilation skill, its performance is much faster than other competitive libaries. For an example, when comparing validate function `is()` with other competitive libraries, `typescript-json` is maximum **15,000x times faster** than `class-validator`.
+Also, as `typia` performs AOT (Ahead of Time) compilation skill, its performance is much faster than other competitive libaries. For an example, when comparing validate function `is()` with other competitive libraries, `typia` is maximum **15,000x times faster** than `class-validator`.
 
-![Is Function Benchmark](https://github.com/samchon/typescript-json/raw/master/benchmark/results/11th%20Gen%20Intel(R)%20Core(TM)%20i5-1135G7%20%40%202.40GHz/images/is.svg)
+![Is Function Benchmark](https://github.com/samchon/typia/raw/master/benchmark/results/11th%20Gen%20Intel(R)%20Core(TM)%20i5-1135G7%20%40%202.40GHz/images/is.svg)
 
-> Measured on [Intel i5-1135g7, Surface Pro 8](https://github.com/samchon/typescript-json/tree/master/benchmark/results/11th%20Gen%20Intel(R)%20Core(TM)%20i5-1135G7%20%40%202.40GHz#is)
+> Measured on [Intel i5-1135g7, Surface Pro 8](https://github.com/samchon/typia/tree/master/benchmark/results/11th%20Gen%20Intel(R)%20Core(TM)%20i5-1135G7%20%40%202.40GHz#is)
 
 
 
 
 ## Setup
 ### NPM Packages
-At first, install this `typescript-json` by the `npm install` command. 
+At first, install this `typia` by the `npm install` command. 
 
 Also, you need additional `devDependencies` to compile the TypeScript code with transformation. Therefore, install those all libraries `typescript`, `ttypescript` and `ts-node`. Inform that, `ttypescript` is not mis-writing. Do not forget to install the `ttypescript`.
 
 ```bash
-npm install --save typescript-json
+npm install --save typia
 
 # ENSURE THOSE PACKAGES ARE INSTALLED
 npm install --save-dev typescript
@@ -73,7 +73,7 @@ npm install --save-dev ts-node
 ### tsconfig.json
 After the installation, you've to configure `tsconfig.json` file like below. 
 
-Add a property `transform` and its value as `typescript-json/lib/transform` into `compilerOptions.plugins` array. When configuring, I recommend you to use the `strict` option, to enforce developers to distinguish whether each property is nullable or undefindable.
+Add a property `transform` and its value as `typia/lib/transform` into `compilerOptions.plugins` array. When configuring, I recommend you to use the `strict` option, to enforce developers to distinguish whether each property is nullable or undefindable.
 
 Also, you can configure additional properties like `numeric` and `functional`. The first, `numeric` is an option whether to test `Number.isNaN()` and `Number.isFinite()` to numeric value or not. The second, `functional` is an option whether to test function type or not. Default values of those options are all `true`.
 
@@ -83,7 +83,7 @@ Also, you can configure additional properties like `numeric` and `functional`. T
     "strict": true,
     "plugins": [
       {
-        "transform": "typescript-json/lib/transform",
+        "transform": "typia/lib/transform",
         // "functional": true, // test function type
         // "numeric": true, // test `isNaN()` and `isFinite()`
       }
@@ -92,7 +92,7 @@ Also, you can configure additional properties like `numeric` and `functional`. T
 }
 ```
 
-After the `tsconfig.json` definition, you can compile `typescript-json` utilized code by using `ttypescript`. If you want to run your TypeScript file through `ts-node`, use `-C ttypescript` argument like below:
+After the `tsconfig.json` definition, you can compile `typia` utilized code by using `ttypescript`. If you want to run your TypeScript file through `ts-node`, use `-C ttypescript` argument like below:
 
 ```bash
 # COMPILE
@@ -128,7 +128,7 @@ export default defineConfig({
 If you're using `webpack` with `ts-loader`, configure the `webpack.config.js` file like below.
 
 ```javascript
-const transform = require("typescript-json/lib/transform").default;
+const transform = require("typia/lib/transform").default;
 
 module.exports = {
     // I am hiding the rest of the webpack config
@@ -159,31 +159,31 @@ module.exports = {
 
 
 ## Features
-[![Guide Documents](https://img.shields.io/badge/wiki-documentation-forestgreen)](https://github.com/samchon/typescript-json/wiki)
+[![Guide Documents](https://img.shields.io/badge/wiki-documentation-forestgreen)](https://github.com/samchon/typia/wiki)
 
 In here README documents, only summarized informations are provided. 
 
-For more details, please refer to the [Guide Documents (wiki)](https://github.com/samchon/typescript-json/wiki).
+For more details, please refer to the [Guide Documents (wiki)](https://github.com/samchon/typia/wiki).
 
 > - **Runtime Validators**
->   - [powerful validator](https://github.com/samchon/typescript-json/wiki/Runtime-Validators#powerful-validator)
->   - [`is()` function](https://github.com/samchon/typescript-json/wiki/Runtime-Validators#is-function)
->   - [`assert()` function](https://github.com/samchon/typescript-json/wiki/Runtime-Validators#assert-function)
->   - [`validate()` function](https://github.com/samchon/typescript-json/wiki/Runtime-Validators#validate-function)
->   - [strict validators](https://github.com/samchon/typescript-json/wiki/Runtime-Validators#strict-validators)
->   - [factory functions](https://github.com/samchon/typescript-json/wiki/Runtime-Validators#factory-functions)
->   - [comment tags](https://github.com/samchon/typescript-json/wiki/Runtime-Validators#comment-tags)
+>   - [powerful validator](https://github.com/samchon/typia/wiki/Runtime-Validators#powerful-validator)
+>   - [`is()` function](https://github.com/samchon/typia/wiki/Runtime-Validators#is-function)
+>   - [`assert()` function](https://github.com/samchon/typia/wiki/Runtime-Validators#assert-function)
+>   - [`validate()` function](https://github.com/samchon/typia/wiki/Runtime-Validators#validate-function)
+>   - [strict validators](https://github.com/samchon/typia/wiki/Runtime-Validators#strict-validators)
+>   - [factory functions](https://github.com/samchon/typia/wiki/Runtime-Validators#factory-functions)
+>   - [comment tags](https://github.com/samchon/typia/wiki/Runtime-Validators#comment-tags)
 > - **Protocol Buffer**
->   - [`message()` function](https://github.com/samchon/typescript-json/wiki/Protocol-Buffer#message-function)
->   - [`decode()` function](https://github.com/samchon/typescript-json/wiki/Protocol-Buffer#decode-function)
->   - [`encode()` functions](https://github.com/samchon/typescript-json/wiki/Protocol-Buffer#encode-functions)
->   - [comment tags](https://github.com/samchon/typescript-json/wiki/Protocol-Buffer#comment-tags)
->   - [weaknesses](https://github.com/samchon/typescript-json/wiki/Protocol-Buffer#weaknesses)
+>   - [`message()` function](https://github.com/samchon/typia/wiki/Protocol-Buffer#message-function)
+>   - [`decode()` function](https://github.com/samchon/typia/wiki/Protocol-Buffer#decode-function)
+>   - [`encode()` functions](https://github.com/samchon/typia/wiki/Protocol-Buffer#encode-functions)
+>   - [comment tags](https://github.com/samchon/typia/wiki/Protocol-Buffer#comment-tags)
+>   - [weaknesses](https://github.com/samchon/typia/wiki/Protocol-Buffer#weaknesses)
 > - **Enhanced JSON**
->   - [JSON schema](https://github.com/samchon/typescript-json/wiki/Enhanced-JSON#json-schema)
->   - [`parse()` functions](https://github.com/samchon/typescript-json/wiki/Enhanced-JSON#parse-functions)
->   - [`stringify()` functions](https://github.com/samchon/typescript-json/wiki/Enhanced-JSON#stringify-functions)
->   - [comment tags](https://github.com/samchon/typescript-json/wiki/Enhanced-JSON#comment-tags)
+>   - [JSON schema](https://github.com/samchon/typia/wiki/Enhanced-JSON#json-schema)
+>   - [`parse()` functions](https://github.com/samchon/typia/wiki/Enhanced-JSON#parse-functions)
+>   - [`stringify()` functions](https://github.com/samchon/typia/wiki/Enhanced-JSON#stringify-functions)
+>   - [comment tags](https://github.com/samchon/typia/wiki/Enhanced-JSON#comment-tags)
 
 
 ### Runtime Validators
@@ -214,7 +214,7 @@ Returns boolean          | `is()`       | `equals()`
 Throws `TypeGuardError`  | `assert()`   | `assertEquals()`
 Detailed type error info | `validate()` | `validateEquals()`
 
-`typescript-json` supports three type of validator functions: `is()`, `assert()` and `validate()`.
+`typia` supports three type of validator functions: `is()`, `assert()` and `validate()`.
 
 The 1st `is()` is a function returning boolean value whether parametric input is following the type `T` or not. The 2nd `assert()` function throws `TypeGuardError` when parameter input is not following the type `T` storing first type error had met. The 3rd `validate()` function archives all type errors into an `IValidation.errors` array.
 
@@ -222,28 +222,28 @@ If you want much strict validator functions that even do not allowing superfluou
 
 When you can add special validation logics, like limiting range of numeric values, through **comment tags**. If you want to know more about this comment tags, please visit the Guide Documents ([Features > Runtime Validators > Comment Tags](Runtime-Validator#comment-tags)).
 
-Also, comparing those validator functions with other competitive libaries, you can find that only `typescript-json` is able to validate complicate union type. It is because `typescript-json` is supporting entire TypeScript type specs. Therefore, adapt `typescript-json` with confidence. It can validate everything.
+Also, comparing those validator functions with other competitive libaries, you can find that only `typia` is able to validate complicate union type. It is because `typia` is supporting entire TypeScript type specs. Therefore, adapt `typia` with confidence. It can validate everything.
 
-Moreover, validation speed of `typescript-json` is extremely faster than any other validation libraries. For an example, `typescript-json` is maximum 15,000x times faster than `class-validator`. Visit [benchmarks](Benchmarks#validate-functions) section of Guide Documents and feel how fast `typescript-json` is.
+Moreover, validation speed of `typia` is extremely faster than any other validation libraries. For an example, `typia` is maximum 15,000x times faster than `class-validator`. Visit [benchmarks](Benchmarks#validate-functions) section of Guide Documents and feel how fast `typia` is.
 
-Components               | `TSON` | `TypeBox` | `ajv` | `io-ts` | `zod` | `C.V.`
+Components               | `typia` | `TypeBox` | `ajv` | `io-ts` | `zod` | `C.V.`
 -------------------------|--------|-----------|-------|---------|-------|------------------
 **Easy to use**          | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ 
-[Object (simple)](https://github.com/samchon/typescript-json/blob/master/test/structures/ObjectSimple.ts)          | ✔ | ✔ | ✔ | ✔ | ✔ | ✔
-[Object (hierarchical)](https://github.com/samchon/typescript-json/blob/master/test/structures/ObjectHierarchical.ts)    | ✔ | ✔ | ✔ | ✔ | ✔ | ✔
-[Object (recursive)](https://github.com/samchon/typescript-json/blob/master/test/structures/ObjectRecursive.ts)       | ✔ | ❌ | ✔ | ✔ | ✔ | ✔ | ✔
-[Object (union, implicit)](https://github.com/samchon/typescript-json/blob/master/test/structures/ObjectUnionImplicit.ts) | ✅ | ❌ | ❌ | ❌ | ❌ | ❌
-[Object (union, explicit)](https://github.com/samchon/typescript-json/blob/master/test/structures/ObjectUnionExplicit.ts) | ✔ | ✔ | ✔ | ✔ | ✔ | ❌
-[Object (additional tags)](https://github.com/samchon/typescript-json/#comment-tags)        | ✔ | ✔ | ✔ | ✔ | ✔ | ✔
-[Object (template literal types)](https://github.com/samchon/typescript-json/blob/master/test/structures/TemplateUnion.ts) | ✅ | ❌ | ❌ | ❌ | ❌ | ❌
-[Object (dynamic properties)](https://github.com/samchon/typescript-json/blob/master/test/structures/DynamicTemplate.ts) | ✔ | ✔ | ✔ | ❌ | ❌ | ❌
-[Array (hierarchical)](https://github.com/samchon/typescript-json/blob/master/test/structures/ArrayHierarchical.ts)     | ✔ | ✔ | ✔ | ✔ | ✔ | ✔
-[Array (recursive)](https://github.com/samchon/typescript-json/blob/master/test/structures/ArrayRecursive.ts)        | ✔ | ✔ | ✔ | ✔ | ✔ | ❌
-[Array (recursive, union)](https://github.com/samchon/typescript-json/blob/master/test/structures/ArrayRecursiveUnionExplicit.ts) | ✔ | ✔ | ❌ | ✔ | ✔ | ❌
-[Array (R+U, implicit)](https://github.com/samchon/typescript-json/blob/master/test/structures/ArrayRecursiveUnionImplicit.ts)    | ✅ | ❌ | ❌ | ❌ | ❌ | ❌
-[**Ultimate Union Type**](https://github.com/samchon/typescript-json/blob/master/src/schemas/IJsonSchema.ts)  | ✅ | ❌ | ❌ | ❌ | ❌ | ❌
+[Object (simple)](https://github.com/samchon/typia/blob/master/test/structures/ObjectSimple.ts)          | ✔ | ✔ | ✔ | ✔ | ✔ | ✔
+[Object (hierarchical)](https://github.com/samchon/typia/blob/master/test/structures/ObjectHierarchical.ts)    | ✔ | ✔ | ✔ | ✔ | ✔ | ✔
+[Object (recursive)](https://github.com/samchon/typia/blob/master/test/structures/ObjectRecursive.ts)       | ✔ | ❌ | ✔ | ✔ | ✔ | ✔ | ✔
+[Object (union, implicit)](https://github.com/samchon/typia/blob/master/test/structures/ObjectUnionImplicit.ts) | ✅ | ❌ | ❌ | ❌ | ❌ | ❌
+[Object (union, explicit)](https://github.com/samchon/typia/blob/master/test/structures/ObjectUnionExplicit.ts) | ✔ | ✔ | ✔ | ✔ | ✔ | ❌
+[Object (additional tags)](https://github.com/samchon/typia/#comment-tags)        | ✔ | ✔ | ✔ | ✔ | ✔ | ✔
+[Object (template literal types)](https://github.com/samchon/typia/blob/master/test/structures/TemplateUnion.ts) | ✅ | ❌ | ❌ | ❌ | ❌ | ❌
+[Object (dynamic properties)](https://github.com/samchon/typia/blob/master/test/structures/DynamicTemplate.ts) | ✔ | ✔ | ✔ | ❌ | ❌ | ❌
+[Array (hierarchical)](https://github.com/samchon/typia/blob/master/test/structures/ArrayHierarchical.ts)     | ✔ | ✔ | ✔ | ✔ | ✔ | ✔
+[Array (recursive)](https://github.com/samchon/typia/blob/master/test/structures/ArrayRecursive.ts)        | ✔ | ✔ | ✔ | ✔ | ✔ | ❌
+[Array (recursive, union)](https://github.com/samchon/typia/blob/master/test/structures/ArrayRecursiveUnionExplicit.ts) | ✔ | ✔ | ❌ | ✔ | ✔ | ❌
+[Array (R+U, implicit)](https://github.com/samchon/typia/blob/master/test/structures/ArrayRecursiveUnionImplicit.ts)    | ✅ | ❌ | ❌ | ❌ | ❌ | ❌
+[**Ultimate Union Type**](https://github.com/samchon/typia/blob/master/src/schemas/IJsonSchema.ts)  | ✅ | ❌ | ❌ | ❌ | ❌ | ❌
 
-> - TSON: `typescript-json`
+> - typia: `typia`
 > - C.V.: `class-validator`
 
 ### Protocol Buffer
@@ -270,7 +270,7 @@ export function createEncode<T>(): (input: T) => Uint8Array;
     // +) createIsEncode, createAssertEncode, createValidateEncode
 ```
 
-With `typescript-json`, you can use Protocol Buffer very easily.
+With `typia`, you can use Protocol Buffer very easily.
 
 When you want to decode protocol buffer to JavaScript object of specific type `T`, just call `decode()` function. Otherwise you want to encode JavaScript object to protocol buffer, call `encode()` function with its type `T`. If you want to validate input type before encoding, you can utilize `isEncode()` or `assertEncode()` function intead.
 
@@ -306,13 +306,13 @@ export function createStringify<T>(): (input: T) => string;
     // +) createIsStringify, createAssertStringify, createValidateStringify
 ```
 
-`typescript-json` supports (type safe) JSON stringify function and even faster than native.
+`typia` supports (type safe) JSON stringify function and even faster than native.
 
-When you call `TSON.stringify()` function instead of the native `JSON.stringify()`, its conversion speed would be maximum 10x times faster. Also, you can convert to JSON more safely through `TSON.isStringify()` or `TSON.assertStringify()` function with type validation.
+When you call `typia.stringify()` function instead of the native `JSON.stringify()`, its conversion speed would be maximum 10x times faster. Also, you can convert to JSON more safely through `typia.isStringify()` or `typia.assertStringify()` function with type validation.
 
-![JSON string conversion speed](https://github.com/samchon/typescript-json/raw/master/benchmark/results/AMD%20Ryzen%207%205800H%20with%20Radeon%20Graphics/images/stringify.svg)
+![JSON string conversion speed](https://github.com/samchon/typia/raw/master/benchmark/results/AMD%20Ryzen%207%205800H%20with%20Radeon%20Graphics/images/stringify.svg)
 
-> Measured on [AMD R7 5800H](https://github.com/samchon/typescript-json/tree/master/benchmark/results/AMD%20Ryzen%207%205800H%20with%20Radeon%20Graphics#stringify)
+> Measured on [AMD R7 5800H](https://github.com/samchon/typia/tree/master/benchmark/results/AMD%20Ryzen%207%205800H%20with%20Radeon%20Graphics#stringify)
 
 
 
@@ -351,7 +351,7 @@ export class BbsArticleCommentsController {
 
 https://github.com/samchon/reactia
 
-Automatic frontend application or component generator by using `typescript-json` and `nestia`.
+Automatic frontend application or component generator by using `typia` and `nestia`.
 
 Only you need to do is using suitable theme for the automatic React component generation.
 

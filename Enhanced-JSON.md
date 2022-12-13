@@ -13,9 +13,9 @@ You can easily compose JSON schema through `application()` function.
 
 To generate a JSON schema through the `application()` function, you should specialize at leat two generic arguments, `Types` and `Purpose`. Target types must be capsuled in a tuple (array) type. Also, select one of `ajv` or `swagger` following your `Purpose`. About `IJsonApplication` type, read below definitions:
 
-  - [IJsonApplication.ts](https://github.com/samchon/typescript-json/blob/master/src/schemas/IJsonApplication.ts)
-  - [IJsonComponents.ts](https://github.com/samchon/typescript-json/blob/master/src/schemas/IJsonComponents.ts)
-  - [IJsonSchema.ts](https://github.com/samchon/typescript-json/blob/master/src/schemas/IJsonSchema.ts)
+  - [IJsonApplication.ts](https://github.com/samchon/typia/blob/master/src/schemas/IJsonApplication.ts)
+  - [IJsonComponents.ts](https://github.com/samchon/typia/blob/master/src/schemas/IJsonComponents.ts)
+  - [IJsonSchema.ts](https://github.com/samchon/typia/blob/master/src/schemas/IJsonSchema.ts)
 
 Also, you can utilize comment tags for filling special properties of JSON schema like `title` or `format`. Furthermore, defining special types like `int` that is not supported in TypeScript through comment tags are also possible. About those comment tags, read [comment tags](#comment-tags) section.
 
@@ -68,9 +68,9 @@ export class TypeGuardError extends Error {
 
 
 ## `stringify()` functions
-![JSON conversion speed on each CPU](https://github.com/samchon/typescript-json/raw/master/benchmark/results/11th%20Gen%20Intel(R)%20Core(TM)%20i5-1135G7%20%40%202.40GHz/images/stringify.svg)
+![JSON conversion speed on each CPU](https://github.com/samchon/typia/raw/master/benchmark/results/11th%20Gen%20Intel(R)%20Core(TM)%20i5-1135G7%20%40%202.40GHz/images/stringify.svg)
 
-> Measured on [Intel i5-1135g7, Surface Pro 8](https://github.com/samchon/typescript-json/tree/master/benchmark/results/11th%20Gen%20Intel(R)%20Core(TM)%20i5-1135G7%20%40%202.40GHz#stringify)
+> Measured on [Intel i5-1135g7, Surface Pro 8](https://github.com/samchon/typia/tree/master/benchmark/results/11th%20Gen%20Intel(R)%20Core(TM)%20i5-1135G7%20%40%202.40GHz#stringify)
 
 ```typescript
 export function stringify<T>(input: T): string;
@@ -84,7 +84,7 @@ export function createAssertStringify<T>(): (input: T) => string;
 export function createValidateStringify<T>(): (input: T) => IValidation<string>;
 ```
 
-When you call `TSON.stringify()` function instead of the native `JSON.stringify()`, the JSON conversion time would be 8x times faster. Also, you can perform such super-fast JSON string conversion vey easily, with only one line: `TSON.stringify<T>(input)`.
+When you call `typia.stringify()` function instead of the native `JSON.stringify()`, the JSON conversion time would be 8x times faster. Also, you can perform such super-fast JSON string conversion vey easily, with only one line: `typia.stringify<T>(input)`.
 
 However, the `stringify()` function does not validate whether `input` value is following the type `T` or not. Therefore, if `input` value is not following the type `T`, unexpected behavior or error could be happened (occured). If you want to avoid such unfortunate siutation, you can utilize below functions instead. 
 
@@ -131,7 +131,7 @@ You can utilize comments and comment tags to constructing special fields of JSON
 
 If you write any comment on a property, it would fill `IJsonSchema.description` field. When you write a comment tag starting with `@` symbol, it would be converted to proper special fields of JSON schema considering its type. Also, all of such comment tags would be stored in the `x-tson-jsDocTags` for 3rd party libraries.
 
-Let's read [IJsonSchema.ts](https://github.com/samchon/typescript-json/blob/master/src/schemas/IJsonSchema.ts) code again and try to guess where each comment tags would be stored in. I think it may not such hard. Of course, if you want to utilize comment tags for validation process in [parse](#parse-functions) and [stringify](#stringify-functions) functions, you can use both JSON schema and [Runtime Validator - Comment Tags](Runtime-Validators#comment-tags), at the same time.
+Let's read [IJsonSchema.ts](https://github.com/samchon/typia/blob/master/src/schemas/IJsonSchema.ts) code again and try to guess where each comment tags would be stored in. I think it may not such hard. Of course, if you want to utilize comment tags for validation process in [parse](#parse-functions) and [stringify](#stringify-functions) functions, you can use both JSON schema and [Runtime Validator - Comment Tags](Runtime-Validators#comment-tags), at the same time.
 
   - Supported comment tags
     - common

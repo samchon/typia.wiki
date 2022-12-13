@@ -5,32 +5,32 @@ export function assert<T>(input: unknown | T): T; // throws `TypeGuardError`
 export function validate<T>(input: unknown | T): IValidation<T>;
 ```
 
-With `typescript-json`, you can validate instance type very easily, with only one line. Unlike other validation libraries requiring extra dedications like JSON schema definition or surplus decorator function call, `typescript-json` needs only pure TypeScript type.
+With `typia`, you can validate instance type very easily, with only one line. Unlike other validation libraries requiring extra dedications like JSON schema definition or surplus decorator function call, `typia` needs only pure TypeScript type.
 
-Also, such only one line validation is extremely faster than other validator libraries. Comparing with `class-validator` who is the most famous in TypeScript backend developers with `NestJS`, `typescript-json` is maximum 15,000x times faster than `class-validator`.
+Also, such only one line validation is extremely faster than other validator libraries. Comparing with `class-validator` who is the most famous in TypeScript backend developers with `NestJS`, `typia` is maximum 15,000x times faster than `class-validator`.
 
-Furthermore, advantages of `typescript-json` do not stop at ease of use and superfast validation speed, but also extend to stability. As `typescript-json` supports every TypeScript type spec, it can validate complicate union type that other validator libraries never can handle like below.
+Furthermore, advantages of `typia` do not stop at ease of use and superfast validation speed, but also extend to stability. As `typia` supports every TypeScript type spec, it can validate complicate union type that other validator libraries never can handle like below.
 
-![Is Function Benchmark](https://github.com/samchon/typescript-json/raw/master/benchmark/results/11th%20Gen%20Intel(R)%20Core(TM)%20i5-1135G7%20%40%202.40GHz/images/is.svg)
+![Is Function Benchmark](https://github.com/samchon/typia/raw/master/benchmark/results/11th%20Gen%20Intel(R)%20Core(TM)%20i5-1135G7%20%40%202.40GHz/images/is.svg)
 
-> Measured on [Intel i5-1135g7, Surface Pro 8](https://github.com/samchon/typescript-json/tree/master/benchmark/results/11th%20Gen%20Intel(R)%20Core(TM)%20i5-1135G7%20%40%202.40GHz#is)
+> Measured on [Intel i5-1135g7, Surface Pro 8](https://github.com/samchon/typia/tree/master/benchmark/results/11th%20Gen%20Intel(R)%20Core(TM)%20i5-1135G7%20%40%202.40GHz#is)
 
-Components               | `TSON` | `TypeBox` | `ajv` | `io-ts` | `zod` | `C.V.`
+Components               | `typia` | `TypeBox` | `ajv` | `io-ts` | `zod` | `C.V.`
 -------------------------|--------|-----------|-------|---------|-------|------------------
 **Easy to use**          | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ 
-[Object (simple)](https://github.com/samchon/typescript-json/blob/master/test/structures/ObjectSimple.ts)          | ✔ | ✔ | ✔ | ✔ | ✔ | ✔
-[Object (hierarchical)](https://github.com/samchon/typescript-json/blob/master/test/structures/ObjectHierarchical.ts)    | ✔ | ✔ | ✔ | ✔ | ✔ | ✔
-[Object (recursive)](https://github.com/samchon/typescript-json/blob/master/test/structures/ObjectRecursive.ts)       | ✔ | ❌ | ✔ | ✔ | ✔ | ✔ | ✔
-[Object (union, implicit)](https://github.com/samchon/typescript-json/blob/master/test/structures/ObjectUnionImplicit.ts) | ✅ | ❌ | ❌ | ❌ | ❌ | ❌
-[Object (union, explicit)](https://github.com/samchon/typescript-json/blob/master/test/structures/ObjectUnionExplicit.ts) | ✔ | ✔ | ✔ | ✔ | ✔ | ❌
-[Object (additional tags)](https://github.com/samchon/typescript-json/#comment-tags)        | ✔ | ✔ | ✔ | ✔ | ✔ | ✔
-[Object (template literal types)](https://github.com/samchon/typescript-json/blob/master/test/structures/TemplateUnion.ts) | ✔ | ✔ | ✔ | ❌ | ❌ | ❌
-[Object (dynamic properties)](https://github.com/samchon/typescript-json/blob/master/test/structures/DynamicTemplate.ts) | ✔ | ✔ | ✔ | ❌ | ❌ | ❌
-[Array (hierarchical)](https://github.com/samchon/typescript-json/blob/master/test/structures/ArrayHierarchical.ts)     | ✔ | ✔ | ✔ | ✔ | ✔ | ✔
-[Array (recursive)](https://github.com/samchon/typescript-json/blob/master/test/structures/ArrayRecursive.ts)        | ✔ | ✔ | ✔ | ✔ | ✔ | ❌
-[Array (recursive, union)](https://github.com/samchon/typescript-json/blob/master/test/structures/ArrayRecursiveUnionExplicit.ts) | ✔ | ✔ | ❌ | ✔ | ✔ | ❌
-[Array (R+U, implicit)](https://github.com/samchon/typescript-json/blob/master/test/structures/ArrayRecursiveUnionImplicit.ts)    | ✅ | ❌ | ❌ | ❌ | ❌ | ❌
-[**Ultimate Union Type**](https://github.com/samchon/typescript-json/blob/master/src/schemas/IJsonSchema.ts)  | ✅ | ❌ | ❌ | ❌ | ❌ | ❌
+[Object (simple)](https://github.com/samchon/typia/blob/master/test/structures/ObjectSimple.ts)          | ✔ | ✔ | ✔ | ✔ | ✔ | ✔
+[Object (hierarchical)](https://github.com/samchon/typia/blob/master/test/structures/ObjectHierarchical.ts)    | ✔ | ✔ | ✔ | ✔ | ✔ | ✔
+[Object (recursive)](https://github.com/samchon/typia/blob/master/test/structures/ObjectRecursive.ts)       | ✔ | ❌ | ✔ | ✔ | ✔ | ✔ | ✔
+[Object (union, implicit)](https://github.com/samchon/typia/blob/master/test/structures/ObjectUnionImplicit.ts) | ✅ | ❌ | ❌ | ❌ | ❌ | ❌
+[Object (union, explicit)](https://github.com/samchon/typia/blob/master/test/structures/ObjectUnionExplicit.ts) | ✔ | ✔ | ✔ | ✔ | ✔ | ❌
+[Object (additional tags)](https://github.com/samchon/typia/#comment-tags)        | ✔ | ✔ | ✔ | ✔ | ✔ | ✔
+[Object (template literal types)](https://github.com/samchon/typia/blob/master/test/structures/TemplateUnion.ts) | ✔ | ✔ | ✔ | ❌ | ❌ | ❌
+[Object (dynamic properties)](https://github.com/samchon/typia/blob/master/test/structures/DynamicTemplate.ts) | ✔ | ✔ | ✔ | ❌ | ❌ | ❌
+[Array (hierarchical)](https://github.com/samchon/typia/blob/master/test/structures/ArrayHierarchical.ts)     | ✔ | ✔ | ✔ | ✔ | ✔ | ✔
+[Array (recursive)](https://github.com/samchon/typia/blob/master/test/structures/ArrayRecursive.ts)        | ✔ | ✔ | ✔ | ✔ | ✔ | ❌
+[Array (recursive, union)](https://github.com/samchon/typia/blob/master/test/structures/ArrayRecursiveUnionExplicit.ts) | ✔ | ✔ | ❌ | ✔ | ✔ | ❌
+[Array (R+U, implicit)](https://github.com/samchon/typia/blob/master/test/structures/ArrayRecursiveUnionImplicit.ts)    | ✅ | ❌ | ❌ | ❌ | ❌ | ❌
+[**Ultimate Union Type**](https://github.com/samchon/typia/blob/master/src/schemas/IJsonSchema.ts)  | ✅ | ❌ | ❌ | ❌ | ❌ | ❌
 
 
 
@@ -41,12 +41,12 @@ export function is<T>(input: unknown): input is T;
 export function is<T>(input: T): boolean;
 ```
 
-`typescript-json` supports a simple `is()` function returning `boolean` value. The returned `boolean` value means whether parameter `input` is following the type `T` or not. Also, when the `input` value is matched with the type `T`, it would be automatically casted to the type `T`, too. 
+`typia` supports a simple `is()` function returning `boolean` value. The returned `boolean` value means whether parameter `input` is following the type `T` or not. Also, when the `input` value is matched with the type `T`, it would be automatically casted to the type `T`, too. 
 
 You can utilize this `is()` function with only one line, just like below:
 
 ```typescript
-import TSON from "typescript-json";
+import typia from "typia";
 
 interface IMember {
     id: number;
@@ -54,7 +54,7 @@ interface IMember {
     email: string;
 }
 
-const exact: boolean = TSON.is<IMember>({
+const exact: boolean = typia.is<IMember>({
     id: "samchon", // wrong
     name: null, // wrong
     email: "samchon.github@gmail.com" // wrong
@@ -89,7 +89,7 @@ export class TypeGuardError extends Error {
 `assert()` function throws `TypeGuardError` exception when parameter `input` instance is not following the type `T`. The `TypeGuardError` exception would store the first type error information had met in the validation process.
 
 ```typescript
-import TSON from "typescript-json";
+import typia from "typia";
 
 interface IMember {
     id: number;
@@ -98,13 +98,13 @@ interface IMember {
 }
 
 try {
-    TSON.assert<IMember>({
+    typia.assert<IMember>({
         id: "samchon", // wrong
         name: null, // wrong
         email: "samchon.github@gmail.com"
     });
 } catch (exp) {
-    if (exp instanceof TSON.TypeGuardError)
+    if (exp instanceof typia.TypeGuardError)
         console.log(exp.path, exp.expected, exp.value);
 }
 ```
@@ -115,11 +115,11 @@ try {
 
 However, as this `assert()` function detects only the first type error of the `input` parameter, you can't know all the detailed reasons why the `input` parameter is not following the type `T`. To know all the detailed reasons, you can use [validate()](#validate-function) function instead.
 
-By the way, you can find that some other validator libraries (`typebox` and `ajv`) are following speed of `typescript-json` in the [`is()` function](#is-function) benchmark. However, from this `assert()` function, any other validator library can't follow this `typescript-json`'s speed.
+By the way, you can find that some other validator libraries (`typebox` and `ajv`) are following speed of `typia` in the [`is()` function](#is-function) benchmark. However, from this `assert()` function, any other validator library can't follow this `typia`'s speed.
 
-![Super-fast runtime validator](https://github.com/samchon/typescript-json/raw/master/benchmark/results/AMD%20Ryzen%207%205800H%20with%20Radeon%20Graphics/images/assert_po_iterate_pc.svg)
+![Super-fast runtime validator](https://github.com/samchon/typia/raw/master/benchmark/results/AMD%20Ryzen%207%205800H%20with%20Radeon%20Graphics/images/assert_po_iterate_pc.svg)
 
-> Measured on [AMD R7 5800H, Asus g513](https://github.com/samchon/typescript-json/tree/master/benchmark/results/AMD%20Ryzen%207%205800H%20with%20Radeon%20Graphics#assert-iterate)
+> Measured on [AMD R7 5800H, Asus g513](https://github.com/samchon/typia/tree/master/benchmark/results/AMD%20Ryzen%207%205800H%20with%20Radeon%20Graphics#assert-iterate)
 
 ## `validate()` function
 ```typescript
@@ -146,7 +146,7 @@ export namespace IValidate {
 ```
 
 ```typescript
-import TSON from "typescript-json";
+import typia from "typia";
 
 interface IMember {
     id: number;
@@ -154,7 +154,7 @@ interface IMember {
     email: string;
 }
 
-const result: TSON.IValidation<IMember> = TSON.validate<IMember>({
+const result: typia.IValidation<IMember> = typia.validate<IMember>({
     id: "samchon", // wrong
     name: null, // wrong
     email: "samchon.github@gmail.com"
@@ -198,8 +198,8 @@ const person = {
     superfluous: null, // superfluous property
 };
 
-TSON.is<IPerson>(person); // true, allow superfluous property
-TSON.equals<IPerson>(person); // false, do not allow
+typia.is<IPerson>(person); // true, allow superfluous property
+typia.equals<IPerson>(person); // false, do not allow
 ```
 
 ## Factory Functions
@@ -220,7 +220,7 @@ You can enhance your type for validation by writing comment tags.
 
 Below table shows list of supported comment tags. You can utilize those tags by writing in comments like below example structure `TagExample`. Look at them and utilize those comment tags to make your TypeScript program to be safer and more convenient.
 
-Also, don't worry about taking a mistake on using those comment tags. In that case, compile error would be occurred. By the compile level error detection, `typescript-json` is much stronger than any other runtime validator libraries using decorator functions, which can't catch any mistake on the compilation level.
+Also, don't worry about taking a mistake on using those comment tags. In that case, compile error would be occurred. By the compile level error detection, `typia` is much stronger than any other runtime validator libraries using decorator functions, which can't catch any mistake on the compilation level.
 
 Tag Kind | Target Type
 ------------|-----------------
@@ -341,7 +341,7 @@ export interface TagExample {
     /**
      * Mobile number composed by only numbers.
      * 
-     * Note that, `typescript-json` does not support flag of regex,
+     * Note that, `typia` does not support flag of regex,
      * because JSON schema definition does not support it either.
      * Therefore, write regex pattern without `/` characters and flag.
      * 
