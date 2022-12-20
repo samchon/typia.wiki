@@ -38,7 +38,7 @@ export function createValidateParse<T>(): (input: string) => IValidation<T>;
 
 You can safely convert JSON string to JavaScript instance with type validation.
 
-Unlike native `JSON.stringify()` function who returns any type instance, `isParse()` validates instance type after parsing and returns `null` value if the parsed value is not following the target type `T`. Of course, if the parsed value matched with type `T`, it would be directly returned.
+Unlike native `JSON.parse()` function who returns any type instance, `isParse()` validates instance type after parsing and returns `null` value if the parsed value is not following the target type `T`. Of course, if the parsed value matched with type `T`, it would be directly returned.
 
 However, if you want to know the reason why the parsed value is not matched with the target type `T`, you can use `assertParse()` or `validateParse()` functions instead. Those functions also can replace the `isParse()` function when the target type `T` is *nullable* 
 
@@ -68,9 +68,9 @@ export class TypeGuardError extends Error {
 
 
 ## `stringify()` functions
-![JSON conversion speed on each CPU](https://github.com/samchon/typia/raw/master/benchmark/results/11th%20Gen%20Intel(R)%20Core(TM)%20i5-1135G7%20%40%202.40GHz/images/stringify.svg)
+![JSON string conversion speed](https://github.com/samchon/typia/raw/master/benchmark/results/AMD%20Ryzen%207%205800H%20with%20Radeon%20Graphics/images/stringify.svg)
 
-> Measured on [Intel i5-1135g7, Surface Pro 8](https://github.com/samchon/typia/tree/master/benchmark/results/11th%20Gen%20Intel(R)%20Core(TM)%20i5-1135G7%20%40%202.40GHz#stringify)
+> Measured on [AMD R7 5800H](https://github.com/samchon/typia/tree/master/benchmark/results/AMD%20Ryzen%207%205800H%20with%20Radeon%20Graphics#stringify)
 
 ```typescript
 export function stringify<T>(input: T): string;
@@ -84,7 +84,7 @@ export function createAssertStringify<T>(): (input: T) => string;
 export function createValidateStringify<T>(): (input: T) => IValidation<string>;
 ```
 
-When you call `typia.stringify()` function instead of the native `JSON.stringify()`, the JSON conversion time would be 8x times faster. Also, you can perform such super-fast JSON string conversion vey easily, with only one line: `typia.stringify<T>(input)`.
+When you call `typia.stringify()` function instead of the native `JSON.stringify()`, the JSON conversion time would be 11x times faster. Also, you can perform such super-fast JSON string conversion vey easily, with only one line: `typia.stringify<T>(input)`.
 
 However, the `stringify()` function does not validate whether `input` value is following the type `T` or not. Therefore, if `input` value is not following the type `T`, unexpected behavior or error could be happened (occured). If you want to avoid such unfortunate siutation, you can utilize below functions instead. 
 
