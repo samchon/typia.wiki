@@ -113,8 +113,8 @@ Also, you can configure additional properties like `numeric` and `functional`. T
     "plugins": [
       {
         "transform": "typia/lib/transform",
-        // "functional": true, // test function type
-        // "numeric": true, // test `isNaN()` and `isFinite()`
+        // "functional": true, // validate function type
+        // "numeric": true, // check `isNaN()` and `isFinite()`
       }
     ]
   }
