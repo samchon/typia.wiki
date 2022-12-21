@@ -39,5 +39,5 @@
   - **Articles**
     - [1,000x faster validator](https://dev.to/samchon/typia-is-10-1000x-times-faster-than-zod-and-io-ts-8n6)
     - [10x faster `stringify()`, even type safe](https://dev.to/samchon/i-made-10x-faster-jsonstringify-functions-even-type-safe-2eme)
-    - [15,000x faster validator, its histories](https://dev.to/samchon/typia-15000x-faster-validator-and-its-histories-1fmg)
+    - [15,000x faster validator and its histories](https://dev.to/samchon/typia-15000x-faster-validator-and-its-histories-1fmg)
     - [TLDR Newsletters (2022-10-27)](https://tldr.tech/tech/newsletter/2022-10-27)
