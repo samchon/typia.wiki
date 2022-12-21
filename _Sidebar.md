@@ -1,4 +1,5 @@
-### [Home](Home)
+## Home
+  - [Introduction](Home)
 
 ## Setup 
   - [Setup Wizard](Setup#setup-wizard)
