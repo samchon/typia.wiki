@@ -27,9 +27,9 @@
     - [weaknesses](Protocol-Buffer#weaknesses)
 
 ## Appendix
-  - **Add-on Projects**
-    - [Nestia](Nestia)
-    - [Reactia](Reactia)
+  - **Related Projects**
+    - [Nestia](Related-Projects#nestia)
+    - [Reactia](Related-Projects#reactia)
   - **Benchmarks**
     - [Participate in benchmark](Benchmarks#participate-in-benchmark)
     - [validate functions](Benchmarks#validate-functions)
