@@ -13,14 +13,6 @@ export function is<T>(input: unknown | T): input is T; // returns boolean
 export function assert<T>(input: unknown | T): T; // throws TypeGuardError
 export function validate<T>(input: unknown | T): IValidation<T>; // detailed
 
-// DO NOT ALLOW SUPERFLUOUS PROPERTIES
-export function equals<T>(input: unknown: T): input is T;
-export function assertEquals<T>(input: unknown | T): T;
-export function validateEquals<T>(input: unknown | T): IValidation<T>;
-
-//----
-// MARSHALING
-//----
 // JSON
 export function application<T>(): IJsonApplication; // JSON schema
 export function assertParse<T>(input: string): T; // type safe parser
@@ -39,8 +31,8 @@ export function assertEncode<T>(input: T): Uint8Array; // safe encoder
 `typia` is a transformer library of TypeScript, supporting below features:
 
   - Super-fast Runtime Validators
-  - Protocol Buffer encoder and decoder
   - Safe JSON parse and fast stringify functions
+  - Protocol Buffer encoder and decoder
   - Protobuf/JSON schema generators
 
 All functions in `typia` require **only one line**. You don't need any extra dedication like JSON schema definitions or decorator function calls. Just call `typia` function with only one line like `typia.assert<T>(input)`.
