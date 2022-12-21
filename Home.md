@@ -42,3 +42,13 @@ Also, as `typia` performs AOT (Ahead of Time) compilation skill, its performance
 ![Is Function Benchmark](https://github.com/samchon/typia/raw/master/benchmark/results/11th%20Gen%20Intel(R)%20Core(TM)%20i5-1135G7%20%40%202.40GHz/images/is.svg)
 
 > Measured on [Intel i5-1135g7, Surface Pro 8](https://github.com/samchon/typia/tree/master/benchmark/results/11th%20Gen%20Intel(R)%20Core(TM)%20i5-1135G7%20%40%202.40GHz#is)
+
+
+
+
+## Sponsors
+Thanks for your support.
+
+Your donation would encourage `typia` development.
+
+[![Backers](https://opencollective.com/typia/backers.svg?width=1000)](https://opencollective.com/typia)

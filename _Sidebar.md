@@ -1,5 +1,6 @@
 ## Home
   - [Introduction](Home)
+  - [Sponsors](Home#sponsors)
 
 ## Setup 
   - [Setup Wizard](Setup#setup-wizard)
