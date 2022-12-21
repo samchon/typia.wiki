@@ -48,4 +48,4 @@ This React would be published at 2023-02. Look forward it.
 
 > If you want to use it earlier, install it through `npm install --save reactia` command.
 >
-> However, there is not even documentation yet.
+> However, note that, there is not even documentation yet.
