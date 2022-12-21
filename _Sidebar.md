@@ -1,3 +1,5 @@
+## [Home](Home)
+
 ## Setup 
   - [Setup Wizard](Setup#setup-wizard)
   - [NPM Packages](Setup#npm-packages)
