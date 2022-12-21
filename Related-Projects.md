@@ -42,10 +42,10 @@ export class BbsArticlesController {
 
 Automatic React component generator through TypeScript type.
 
-Reactia is another add-on project of `typia`, which can generate React components automatically through TypeScript type. You can utilize this automatic React component generator with only one line, as `typia` and `nestia` was.
+Reactia is another add-on project of `typia`, which can generate React components automatically through TypeScript type. You can utilize this automatic React component generator with only one line, as `typia` and `nestia` were.
 
-This React would be published at 2023-02. Look forward it. 
+This Reactia would be published at 2023-02. Look forward it. 
 
-> If you want to use it earlier, install it through `npm install --save reactia` command.
+> If you want to use it earlier, install it through `npm install reactia` command.
 >
 > However, note that, there is not even documentation yet.
