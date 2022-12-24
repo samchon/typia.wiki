@@ -47,7 +47,7 @@ However, note that, the `ts-patch` will modify JavaScript files in `node_modules
 
 ```bash
 # SETUP
-npx typia setup ts-patch
+npx typia setup --compiler ts-patch
 
 #COMPILE
 npx tsc
