@@ -15,17 +15,21 @@ Otherwise you select `ts-patch`, you can use pure(?) TypeScript compiler command
 npx typia setup
     --compiler (ttypescript|ts-patch)
     --manager (npm|pnpm|yarn)
+    --project {tsconfig.json file path}
 ```
 
 ### `ttypescript`
 Just type `npx typia setup`, that's all.
 
-If you want to special package manager like `pnpm` or `yarn`, add `--manager` argument like below:
+Also, you can specify package manager or target tsconfig.json file like below:
 
 ```bash
 npx typia setup --manager npm
 npx typia setup --manager pnpm
 npx typia setup --manager yarn
+
+npx typia setup --project tsconfig.json
+npx typia setup --project tsconfig.test.json
 ```
 
 After the setup, you can compile `typia` utilized code by using `ttsc` ([`ttypescript`](https://github.com/cevek/ttypescript)) command. If you want to run your TypeScript file directly through `ts-node`, add `-C ttypescript` argument like below:

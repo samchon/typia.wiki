@@ -5,7 +5,7 @@ export function assert<T>(input: unknown | T): T; // throws `TypeGuardError`
 export function validate<T>(input: unknown | T): IValidation<T>;
 ```
 
-With `typia`, you can validate instance type very easily, with only one line. Unlike other validation libraries requiring extra dedications like JSON schema definition or surplus decorator function call, `typia` needs only pure TypeScript type.
+With `typia`, you can validate instance type very easily, with only one line. Unlike other validation libraries requiring extra dedications like JSON schema definition (`ajv`) or class definition with decorator function calls (`class-validator`), `typia` needs only pure TypeScript type.
 
 Also, such only one line validation is extremely faster than other validator libraries. Comparing with `class-validator` who is the most famous in TypeScript backend developers with `NestJS`, `typia` is maximum 15,000x times faster than `class-validator`.
 
@@ -26,6 +26,7 @@ Components               | `typia` | `TypeBox` | `ajv` | `io-ts` | `zod` | `C.V.
 [Object (additional tags)](https://github.com/samchon/typia/#comment-tags)        | ✔ | ✔ | ✔ | ✔ | ✔ | ✔
 [Object (template literal types)](https://github.com/samchon/typia/blob/master/test/structures/TemplateUnion.ts) | ✔ | ✔ | ✔ | ❌ | ❌ | ❌
 [Object (dynamic properties)](https://github.com/samchon/typia/blob/master/test/structures/DynamicTemplate.ts) | ✔ | ✔ | ✔ | ❌ | ❌ | ❌
+[Array (rest tuple)](https://github.com/samchon/typia/blob/master/test/structures/TupleRestAtomic.ts) | ✅ | ❌ | ❌ | ❌ | ❌ | ❌
 [Array (hierarchical)](https://github.com/samchon/typia/blob/master/test/structures/ArrayHierarchical.ts)     | ✔ | ✔ | ✔ | ✔ | ✔ | ✔
 [Array (recursive)](https://github.com/samchon/typia/blob/master/test/structures/ArrayRecursive.ts)        | ✔ | ✔ | ✔ | ✔ | ✔ | ❌
 [Array (recursive, union)](https://github.com/samchon/typia/blob/master/test/structures/ArrayRecursiveUnionExplicit.ts) | ✔ | ✔ | ❌ | ✔ | ✔ | ❌
@@ -113,21 +114,18 @@ try {
 > $input.id number null
 > ```
 
-However, as this `assert()` function detects only the first type error of the `input` parameter, you can't know all the detailed reasons why the `input` parameter is not following the type `T`. To know all the detailed reasons, you can use [validate()](#validate-function) function instead.
+However, as this `assert()` function detects only the first type error of the `input` parameter, you can't know all the detailed reasons why. To know all the detailed reasons, you can use [validate()](#validate-function) function instead.
 
-By the way, you can find that some other validator libraries (`typebox` and `ajv`) are following speed of `typia` in the [`is()` function](#is-function) benchmark. However, from this `assert()` function, any other validator library can't follow this `typia`'s speed.
 
-![Super-fast runtime validator](https://github.com/samchon/typia/raw/master/benchmark/results/AMD%20Ryzen%207%205800H%20with%20Radeon%20Graphics/images/assert_po_iterate_pc.svg)
 
-> Measured on [AMD R7 5800H, Asus g513](https://github.com/samchon/typia/tree/master/benchmark/results/AMD%20Ryzen%207%205800H%20with%20Radeon%20Graphics#assert-iterate)
 
 ## `validate()` function
 ```typescript
-export function validate<T>(input: unkonwn): IValidate<T>;
-export function validate<T>(input: T): IValidate<T>;
+export function validate<T>(input: unkonwn): IValidation<T>;
+export function validate<T>(input: T): IValidation<T>;
 
-export type IValidate<T> = IValidate.ISuccess<T> | IValidate.IFailure;
-export namespace IValidate {
+export type IValidation<T> = IValidation.ISuccess<T> | IValidation.IFailure;
+export namespace IValidation {
     export interface ISuccess<T> {
         success: true;
         errors: [];
@@ -144,6 +142,8 @@ export namespace IValidate {
     }
 }
 ```
+
+With `validate()` function, you can trace every type errors through `IValidation` instance.
 
 ```typescript
 import typia from "typia";
@@ -177,12 +177,16 @@ console.log(result);
 > ] 
 > ```
 
+
+
 ## Strict Validators
 ```typescript
 export function equals<T>(input: unknown): input is T;
 export function assertEquals<T>(input: unkonwn): T;
-export function validateEquals<T>(input: unknown): IValidate<T>;
+export function validateEquals<T>(input: unknown): IValidation<T>;
 ```
+
+If you do not want to allow any superfluous property, you can use strict validator functions instead.
 
 ```typescript
 interface IPerson {
@@ -202,16 +206,33 @@ typia.is<IPerson>(person); // true, allow superfluous property
 typia.equals<IPerson>(person); // false, do not allow
 ```
 
+
+
+
 ## Factory Functions
 ```typescript
 export function createIs<T>(): (input: unknown) => input is T;
 export function createAssert<T>(): (input: unknown) => T;
-export function createValidate<T>(): (input: unknown) => IValidate<T>;
+export function createValidate<T>(): (input: unknown) => IValidation<T>;
 
 export function createEquals<T>(): (input: unknown) => input is T;
 export function createAssertEquals<T>(): (input: unknown) => T;
-export function createValidateEquals<T>(): (input: unknown) => IValidate<T>;
+export function createValidateEquals<T>(): (input: unknown) => IValidation<T>;
 ```
+
+When you want create a reusable validator function, use above factory function.
+
+```typescript
+import typia from "typia";
+
+const nestia: ILibrary;
+const reactia: ILibrart;
+
+const assert = typia.createAssert<ILibrary>();
+assert(nestia);
+assert(reactia);
+```
+
 
 
 
