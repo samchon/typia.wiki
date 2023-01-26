@@ -126,7 +126,7 @@ Also, you can configure additional properties like `numeric` and `functional`. T
 ```
 
 ### `ttypescript`
-After the `tsconfig.json` definition, you can compile `typia` utilized code by using `ttypescript`. If you want to run your TypeScript file through `ts-node`, use `-C ttypescript` argument like below.
+After the `tsconfig.json` definition, you can compile `typia` utilization code by using `ttypescript`. If you want to run your TypeScript file through `ts-node`, use `-C ttypescript` argument like below.
 
 ```bash
 # COMPILE
