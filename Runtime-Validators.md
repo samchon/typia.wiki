@@ -252,10 +252,12 @@ Tag Kind | Target Type
 `@exclusiveMaximum {number}` | number
 `@multipleOf {number}` | number
 `@step {number}` | number
+`@length {number}` | string
 `@minLength {number}` | string
 `@maxLength {number}` | string
 `@format {"email"\|"uuid"\|"url"\|"ipv4"\|"ipv6"}` | string
 `@pattern {string}` | string
+`@items {number}` | array
 `@minItems {number}` | array
 `@maxItems {number}` | array
 
@@ -270,11 +272,9 @@ export interface TagExample {
      * @minItems 3
      * @maxItems 10
      * 
-     * Also, you can use `@items` tag instead.
+     * Also, you can use `@items` tag to fix length.
      * 
-     * @items (5, 10] --> 5 < length <= 10
-     * @items [7      --> 7 <= length
-     * @items 12)     --> length < 12
+     * @items 5
      * 
      * Furthermore, you can use additional tags for each item.
      * 
@@ -288,7 +288,8 @@ export interface TagExample {
      * both 1st and 2nd level arrays. Also using additional tags 
      * for each item (string) would still work.
      * 
-     * @items (5, 10)
+     * @minItems 5
+     * @maxItems 10
      * @format url
      */
     matrix: string[][];
@@ -312,11 +313,10 @@ export interface TagExample {
      * @minimum 5
      * @maximum 10
      * 
-     * Also, you can use `@range` tag instead.
+     * Also, you can use exclusive tags instead
      * 
-     * @range (5, 10] --> 5 < x <= 10
-     * @range [7      --> 7 <= x
-     * @range 12)     --> x < 12
+     * @exclusiveMinimum 4
+     * @exclusiveMaximum 11
      */
     range: number;
 
@@ -327,7 +327,6 @@ export interface TagExample {
      * 
      * @step 10
      * @exclusiveMinimum 3
-     * @range [3
      */
     step: number;
 
@@ -349,13 +348,9 @@ export interface TagExample {
      * @minLength 3
      * @maxLength 10
      * 
-     * Also, you can use `@length` tag instead.
+     * Also, you can use `@length` tag to fix length.
      * 
-     * @length 10      --> length = 10
-     * @length [3, 7]  --> 3 <= length && length <= 7
-     * @length (5, 10) --> 5 < length && length < 10
-     * @length [4      --> 4 < length
-     * @length 7)      --> length < 7
+     * @length 7
      */
     length: string;
 
