@@ -1,15 +1,3 @@
-For transformation, you need to select one compiler of below:
-
-  - [`ttypescript`](https://github.com/cevek/ttypescript)
-  - [`ts-patch`](https://github.com/nonara/ts-patch)
-
-When you adapt `ttypescript` compiler, you have to use `ttsc` command instead of `tsc`.
-
-Otherwise you select `ts-patch`, you can use pure(?) TypeScript compiler command `tsc`. However, it modifies JavaScript files in `node_modules/typescript` directly. Therefore, it may cause some unexpected problem when you update typescript version after the setup process.
-
-
-
-
 ## Setup Wizard
 ```bash
 npx typia setup
@@ -18,21 +6,11 @@ npx typia setup
     --project {tsconfig.json file path}
 ```
 
-### `ttypescript`
-Just type `npx typia setup`, that's all.
+![Setup Wizard](images/setup.png)
 
-Also, you can specify package manager or target tsconfig.json file like below:
+When you type only `npx nestia setup` command, wizard will ask you which compiler to use.
 
-```bash
-npx typia setup --manager npm
-npx typia setup --manager pnpm
-npx typia setup --manager yarn
-
-npx typia setup --project tsconfig.json
-npx typia setup --project tsconfig.test.json
-```
-
-After the setup, you can compile `typia` utilized code by using `ttsc` ([`ttypescript`](https://github.com/cevek/ttypescript)) command. If you want to run your TypeScript file directly through `ts-node`, add `-C ttypescript` argument like below:
+If you choose [ttypescript](https://github.com/cevek/ttypescript), you should compile `typia` utilization code through `ttsc` command, instead of `tsc`. Also, when you want to run TypeScript file directly by `ts-node`, you should use `-C ttypescript` argument.
 
 ```bash
 # COMPILE THROUGH TTYPESCRIPT
@@ -42,27 +20,24 @@ npx ttsc
 npx ts-node -C ttypescript src/index.ts
 ```
 
-### `ts-patch`
-If you want to use only `tsc` command, you can choose another option: [`ts-patch`](https://github.com/nonara/ts-patch). 
+Otherwise, you choose [ts-patch](https://github.com/nonara/ts-patch), you can use original `tsc` command. However, [ts-patch](https://github.com/nonara/ts-patch) hacks `node_modules/typescript` source code. Also, whenever update `typescript` version, you've to run `npm run prepare` command repeatedly.
 
-Set it up through `npx typia setup ts-patch` command and compile your project with pure(?) TypeScript compiler (`tsc`). When you want to run your TypeScript file directly, just use the pure `ts-node`, too. 
-
-However, note that, the `ts-patch` will modify JavaScript files in `node_modules/typescript` directly. Therefore, it may cause some problems when you update typescript version after the `setup` process, until running `npm run prepare` command.
+By the way, when using `@nest/cli`, you must just choose [ts-patch](https://github.com/nonara/ts-patch)
 
 ```bash
-# SETUP
-npx typia setup --compiler ts-patch
-
-#COMPILE
-npx tsc
+# USE ORIGINAL TSC COMMAND
+tsc
 npx ts-node src/index.ts
 
-# AFTER UPDATE, HAVE TO RUN PREPARE COMMAND
+# WHENVER UPDATE
 npm install --save-dev typescript@latest
 npm run prepare
 ```
 
-## npm packages
+
+
+
+## NPM Packages
 ### `ttypescript`
 At first, install this `typia` by the `npm install` command. 
 
@@ -73,8 +48,8 @@ npm install --save typia
 
 # ENSURE THOSE PACKAGES ARE INSTALLED
 npm install --save-dev typescript
-npm install --save-dev ttypescript
 npm install --save-dev ts-node
+npm install --save-dev ttypescript
 ```
 
 ### `ts-patch`
@@ -85,6 +60,7 @@ npm install --save typia
 
 # COMPILERS
 npm install --save-dev typescript
+npm install --save-dev ts-node
 npm install --save-dev ts-patch
 
 # ADDITIONAL COMMAND REQUIRED
@@ -100,6 +76,7 @@ Also, open `package.json` and add a `prepare` script that ensuring the `npx ts-p
   }
 }
 ```
+
 
 
 
@@ -150,7 +127,7 @@ npx ts-node src/index.ts
 
 
 
-## vite
+## Vite
 ### `ttypescript`
 Just open `vite.config.ts` file and assign `typescript: ttsc` property like below.
 
@@ -193,7 +170,7 @@ export default defineConfig({
 
 
 
-## webpack
+## Webpack
 If you're using `webpack` with `ts-loader`, configure the `webpack.config.js` file like below.
 
 ```javascript
