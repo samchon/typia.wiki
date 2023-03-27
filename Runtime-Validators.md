@@ -255,7 +255,7 @@ Tag Kind | Target Type
 `@length {number}` | string
 `@minLength {number}` | string
 `@maxLength {number}` | string
-`@format {"email"\|"uuid"\|"url"\|"ipv4"\|"ipv6"}` | string
+`@format {"email"\|"uuid"\|"url"\|"ipv4"\|"ipv6"\|"date"\|"date-time"}` | string
 `@pattern {string}` | string
 `@items {number}` | array
 `@minItems {number}` | array
@@ -400,5 +400,19 @@ export interface TagExample {
      * @format ipv6
      */
     ipv6: string;
+
+    /**
+     * YYYY-MM-DD
+     *
+     * @format date
+     */
+    date: string;
+
+    /**
+     * Every datetime format passing `!isNaN(new Date(str).getTime())`
+     *
+     * @format date-time
+     */
+    datetime: string;
 }
 ```
