@@ -416,3 +416,37 @@ export interface TagExample {
     datetime: string;
 }
 ```
+
+
+
+## Custom Validators
+Instead of above [comment tags](#comment-tags), you can add your own custom validation logics.
+
+```typescript
+import typia from "typia";
+
+typia.customValidators.insert("powerOf")("number")(
+    (text: string) => {
+        const denominator: number = Math.log(Number(text));
+        return (value: number) => {
+            value = Math.log(value) / denominator;
+            return value === Math.floor(value);
+        };
+    }
+);
+typia.customValidators.insert("dollar")("string")(
+    () => (value: string) => value.startsWith("$"),
+);
+
+interface TagCustom {
+   /**
+    * @powerOf 10
+    */
+   powerOf: number;
+
+   /**
+    * @dollar
+    */
+   dollar: string;
+}
+```

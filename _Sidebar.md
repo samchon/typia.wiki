@@ -18,6 +18,7 @@
     - [strict validtors](Runtime-Validators#strict-validators)
     - [factory functions](Runtime-Validators#factory-functions)
     - [comment tags](Runtime-Validators#comment-tags)
+    - [custom validators](Runtime-Validators#custom-validators)
   - **Enhanced JSON**
     - [JSON schema](Enhanced-JSON#json-schema)
     - [`parse()` functions](Enhanced-JSON#parse-functions)
