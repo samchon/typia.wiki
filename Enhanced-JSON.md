@@ -1,27 +1,59 @@
-## JSON Schema
+## `stringify()` functions
+![JSON string conversion speed](https://raw.githubusercontent.com/samchon/typia/master/benchmark/results/AMD%20Ryzen%207%206800HS%20with%20Radeon%20Graphics/images/stringify.svg)
+
+> Measured on [AMD R7 6800HS](https://github.com/samchon/typia/tree/master/benchmark/results/AMD%20Ryzen%207%206800HS%20with%20Radeon%20Graphics#stringify)
+
 ```typescript
-export function application<
-    Types extends unknown[],
-    Purpose extends "ajv" | "swagger",
-    Prefix extends string = Purpose extends "ajv"
-        ? "components#/schemas"
-        : "#/components/schemas",
->(): IJsonApplication;
+export function stringify<T>(input: T): string;
+export function isStringify<T>(input: T): string | null;
+export function assertStringify<T>(input: T): string;
+export function validateStringify<T>(input: T): IValidation<string>;
+
+export function createStringify<T>(): (input: T) => string;
+export function createIsStringify<T>(): (input: T) => string | null;
+export function createAssertStringify<T>(): (input: T) => string;
+export function createValidateStringify<T>(): (input: T) => IValidation<string>;
 ```
 
-You can easily compose JSON schema through `application()` function.
+When you call `typia.stringify()` function instead of the native `JSON.stringify()`, the JSON conversion time would be 100x times faster. Also, you can perform such super-fast JSON string conversion vey easily, with only one line: `typia.stringify<T>(input)`.
 
-To generate a JSON schema through the `application()` function, you should specialize at leat two generic arguments, `Types` and `Purpose`. Target types must be capsuled in a tuple (array) type. Also, select one of `ajv` or `swagger` following your `Purpose`. About `IJsonApplication` type, read below definitions:
+However, the `stringify()` function does not validate whether `input` value is following the type `T` or not. Therefore, if `input` value is not following the type `T`, unexpected behavior or error could be happened (occured). If you want to avoid such unfortunate siutation, you can utilize below functions instead. 
 
-  - [IJsonApplication.ts](https://github.com/samchon/typia/blob/master/src/schemas/IJsonApplication.ts)
-  - [IJsonComponents.ts](https://github.com/samchon/typia/blob/master/src/schemas/IJsonComponents.ts)
-  - [IJsonSchema.ts](https://github.com/samchon/typia/blob/master/src/schemas/IJsonSchema.ts)
+Below functions validate `input` value before JSON string conversion.
 
-Also, you can utilize comment tags for filling special properties of JSON schema like `title` or `format`. Furthermore, defining special types like `int` that is not supported in TypeScript through comment tags are also possible. About those comment tags, read [comment tags](#comment-tags) section.
+  - `isStringify()`: returns `null` if `input` value is not following the type `T`.
+  - `assertStringify()`: throws a `TypeGuardError` when mismatched.
+  - `validateStringify()`
+    - when matched, returns `IValidation.ISuccess<string>` with `value` property.
+    - otherse mismatched, returns `IValidation.IFailure` with `errors` property.
 
-By the way, the reason why you're using this `application()` is for generating a swagger documents, I recommend you to use my another library [nestia](Nestia). It will automate the swagger documents generation, by analyzing your entire backend server code.
+Also, if you want to create a reusable encoder function of same type, you can use factory functions intead. Choose one of below functions suitable for your purpose. Note that, never forget to specializing target type `T`. If you omit to specifying the generic type, compile error would be occured.
 
-> For reference, different between `ajv` and `swagger` of JSON schema is on whether supporting tuple and pattern property types or not. `ajv` supports them, but `swagger` does not. Therefore, when you've defined a tuple type or template literal key type, they would be converted to union array type and just a string key type in `swagger` mode JSON schema.
+  - `createStringify()`
+  - `createIsStringify()`
+  - `createAssertStringify()`
+  - `createValidateStringify()`
+
+```typescript
+export type IValidation<T> = IValidation.ISuccess<T> | IValidation.IFailure;
+export namespace IValidation {
+    export interface ISuccess<T = unknown> {
+        success: true;
+        data: T;
+        errors: [];
+    }
+    export interface IFailure {
+        success: false;
+        errors: IError[];
+    }
+    export interface IError {
+        path: string;
+        expected: string;
+        value: any;
+    }
+}
+```
+
 
 
 
@@ -67,61 +99,30 @@ export class TypeGuardError extends Error {
 
 
 
-## `stringify()` functions
-![JSON string conversion speed](https://github.com/samchon/typia/raw/master/benchmark/results/AMD%20Ryzen%207%205800H%20with%20Radeon%20Graphics/images/stringify.svg)
-
-> Measured on [AMD R7 5800H](https://github.com/samchon/typia/tree/master/benchmark/results/AMD%20Ryzen%207%205800H%20with%20Radeon%20Graphics#stringify)
-
+## JSON Schema
 ```typescript
-export function stringify<T>(input: T): string;
-export function isStringify<T>(input: T): string | null;
-export function assertStringify<T>(input: T): string;
-export function validateStringify<T>(input: T): IValidation<string>;
-
-export function createStringify<T>(): (input: T) => string;
-export function createIsStringify<T>(): (input: T) => string | null;
-export function createAssertStringify<T>(): (input: T) => string;
-export function createValidateStringify<T>(): (input: T) => IValidation<string>;
+export function application<
+    Types extends unknown[],
+    Purpose extends "ajv" | "swagger",
+    Prefix extends string = Purpose extends "ajv"
+        ? "components#/schemas"
+        : "#/components/schemas",
+>(): IJsonApplication;
 ```
 
-When you call `typia.stringify()` function instead of the native `JSON.stringify()`, the JSON conversion time would be 11x times faster. Also, you can perform such super-fast JSON string conversion vey easily, with only one line: `typia.stringify<T>(input)`.
+You can easily compose JSON schema through `application()` function.
 
-However, the `stringify()` function does not validate whether `input` value is following the type `T` or not. Therefore, if `input` value is not following the type `T`, unexpected behavior or error could be happened (occured). If you want to avoid such unfortunate siutation, you can utilize below functions instead. 
+To generate a JSON schema through the `application()` function, you should specialize at leat two generic arguments, `Types` and `Purpose`. Target types must be capsuled in a tuple (array) type. Also, select one of `ajv` or `swagger` following your `Purpose`. About `IJsonApplication` type, read below definitions:
 
-Below functions validate `input` value before JSON string conversion.
+  - [IJsonApplication.ts](https://github.com/samchon/typia/blob/master/src/schemas/IJsonApplication.ts)
+  - [IJsonComponents.ts](https://github.com/samchon/typia/blob/master/src/schemas/IJsonComponents.ts)
+  - [IJsonSchema.ts](https://github.com/samchon/typia/blob/master/src/schemas/IJsonSchema.ts)
 
-  - `isStringify()`: returns `null` if `input` value is not following the type `T`.
-  - `assertStringify()`: throws a `TypeGuardError` when mismatched.
-  - `validateStringify()`
-    - when matched, returns `IValidation.ISuccess<string>` with `value` property.
-    - otherse mismatched, returns `IValidation.IFailure` with `errors` property.
+Also, you can utilize comment tags for filling special properties of JSON schema like `title` or `format`. Furthermore, defining special types like `int` that is not supported in TypeScript through comment tags are also possible. About those comment tags, read [comment tags](#comment-tags) section.
 
-Also, if you want to create a reusable encoder function of same type, you can use factory functions intead. Choose one of below functions suitable for your purpose. Note that, never forget to specializing target type `T`. If you omit to specifying the generic type, compile error would be occured.
+By the way, the reason why you're using this `application()` is for generating a swagger documents, I recommend you to use my another library [nestia](Nestia). It will automate the swagger documents generation, by analyzing your entire backend server code.
 
-  - `createStringify()`
-  - `createIsStringify()`
-  - `createAssertStringify()`
-  - `createValidateStringify()`
-
-```typescript
-export type IValidation<T> = IValidation.ISuccess<T> | IValidation.IFailure;
-export namespace IValidation {
-    export interface ISuccess<T = unknown> {
-        success: true;
-        data: T;
-        errors: [];
-    }
-    export interface IFailure {
-        success: false;
-        errors: IError[];
-    }
-    export interface IError {
-        path: string;
-        expected: string;
-        value: any;
-    }
-}
-```
+> For reference, different between `ajv` and `swagger` of JSON schema is on whether supporting tuple and pattern property types or not. `ajv` supports them, but `swagger` does not. Therefore, when you've defined a tuple type or template literal key type, they would be converted to union array type and just a string key type in `swagger` mode JSON schema.
 
 
 

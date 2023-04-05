@@ -20,16 +20,14 @@
     - [comment tags](Runtime-Validators#comment-tags)
     - [custom validators](Runtime-Validators#custom-validators)
   - **Enhanced JSON**
-    - [JSON schema](Enhanced-JSON#json-schema)
-    - [`parse()` functions](Enhanced-JSON#parse-functions)
     - [`stringify()` functions](Enhanced-JSON#stringify-functions)
+    - [`parse()` functions](Enhanced-JSON#parse-functions)
+    - [JSON schema](Enhanced-JSON#json-schema)
     - [comment tags](Enhanced-JSON#comment-tags)
-  - **Protocol Buffer**
-    - [`message()` function](Protocol-Buffer#message-function)
-    - [`decode()` function](Protocol-Buffer#decode)
-    - [`encode()` functions](Protocol-Buffer#encode)
-    - [comment tags](Protocol-Buffer#comment-tags)
-    - [weaknesses](Protocol-Buffer#weaknesses)
+  - **Random Generator**
+    - [`random()` function](Random-Generator#random-function)
+    - [comment tags](Random-Generator#comment-tags)
+    - [customization](Random-Generator#customization)
 
 ## Appendix
   - **Related Projects**
