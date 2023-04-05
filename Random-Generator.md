@@ -203,6 +203,8 @@ If you want to see detailed type definition about the `IRandomGenerator`, click 
   - [IRandomGenerator.ts](https://github.com/samchon/typia/blob/master/src/IRandomGenerator.ts)
 
 ```typescript
+import typia from "typia";
+
 export interface TagCustom {
     /**
      * Regular feature supported by typia

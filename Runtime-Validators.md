@@ -422,7 +422,7 @@ export interface TagExample {
 ## Custom Validators
 Instead of above [comment tags](#comment-tags), you can add your own custom validation logics.
 
-If you want to see detailed type definitino about the `customValidators`, click below link:
+If you want to see detailed type definition about the `customValidators`, click below link:
 
   - [CustomValidatorMap.ts](https://github.com/samchon/typia/blob/master/src/CustomValidatorMap.ts)
 
