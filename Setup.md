@@ -2,6 +2,7 @@ Moved to https://typia.io/docs/
 
 <!-- ## Setup Wizard
 ```bash
+npm install --save typia
 npx typia setup
     --compiler (ttypescript|ts-patch)
     --manager (npm|pnpm|yarn)
