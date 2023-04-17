@@ -1,4 +1,6 @@
-## Setup Wizard
+Moved to https://typia.io/docs/
+
+<!-- ## Setup Wizard
 ```bash
 npx typia setup
     --compiler (ttypescript|ts-patch)
@@ -199,4 +201,4 @@ module.exports = {
         ]
     }
 };
-```
+``` -->
